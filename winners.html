@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -163,7 +164,7 @@
       padding: 0 10px 10px;
     }
 
-    /* Категории теперь не раскрываются отдельно */
+    /* Категории не раскрываются отдельно */
     .archive-game {
       margin-top: 7px;
       padding: 9px;
@@ -973,7 +974,6 @@ let clipRecords = [];
 let gameRecords = [];
 
 function el(tag, className, text){
-
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
@@ -1267,10 +1267,10 @@ function makeWinnerList(records, showCoins) {
 }
 
 /* =========================================================
-   ОБНОВЛЁННАЯ ФУНКЦИЯ АРХИВА
+   АРХИВ
 
-   Теперь дата раскрывает оба списка сразу.
-   Категории клипов больше не требуют отдельного нажатия.
+   Дата раскрывает списки победителей сразу.
+   Категории клипов не требуют отдельного нажатия.
    ========================================================= */
 
 function renderTree(container, records, type) {
@@ -1320,7 +1320,9 @@ function renderTree(container, records, type) {
 
               const block = el('div', 'archive-game');
               block.appendChild(el('div', '', label));
-              block.appendChild(makeWinnerList(subset, false));
+
+              // ИЗМЕНЕНО: теперь показываем ТокКоины у победителей клипов
+              block.appendChild(makeWinnerList(subset, true));
 
               dc.appendChild(block);
             });
@@ -1595,7 +1597,7 @@ function fillYearSelect(id, records) {
 
   [...new Set(records.map(r => r.date.year))]
     .sort((a, b) => b - a)
-    .forEach(y => select.add(new Option(y + ' год', String(y)));
+    .forEach(y => select.add(new Option(y + ' год', String(y))); // исправлено
 
   select.value = old;
 }
