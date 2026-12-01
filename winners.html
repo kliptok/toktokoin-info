@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
@@ -164,6 +163,7 @@
       padding: 0 10px 10px;
     }
 
+    /* Категории теперь не раскрываются отдельно */
     .archive-game {
       margin-top: 7px;
       padding: 9px;
@@ -172,9 +172,14 @@
     }
 
     .archive-game > summary {
-      cursor: pointer;
+      list-style: none;
+      cursor: default;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    .archive-game > summary::-webkit-details-marker {
+      display: none;
     }
 
     .winner-list {
@@ -210,9 +215,7 @@
       font-size: 12px;
     }
 
-
-
-    /* Топ-3 победителей игр беседы*/
+    /* Топ-3 победителей игр беседы */
     .games-top3 {
       margin: 0 0 24px;
       padding: 13px;
@@ -300,7 +303,7 @@
         font-size: 10px;
       }
     }
-  
+
     /* Поиск и личная статистика */
     .winner-search-card {
       margin: 28px 0 22px;
@@ -310,103 +313,508 @@
       background: radial-gradient(circle at 90% 0, rgba(168,85,247,.16), transparent 42%), rgba(255,255,255,.035);
       box-shadow: 0 12px 38px rgba(0,0,0,.16);
     }
-    .winner-search-card h2 { margin: 0 0 7px; font-size: clamp(20px,3vw,27px); }
-    .winner-search-card > p { margin: 0 0 17px; color: var(--muted); font-size: 13px; }
-    .winner-search-field { position: relative; display:flex; gap:10px; align-items:center; }
+
+    .winner-search-card h2 {
+      margin: 0 0 7px;
+      font-size: clamp(20px,3vw,27px);
+    }
+
+    .winner-search-card > p {
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .winner-search-field {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
     .winner-search-field input {
-      width:100%; min-width:0; padding:15px 16px 15px 44px; border-radius:12px;
-      border:1px solid rgba(212,181,255,.3); background:rgba(10,5,20,.55);
-      color:#fff; font:inherit; font-size:14px; outline:none;
+      width: 100%;
+      min-width: 0;
+      padding: 15px 16px 15px 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(212,181,255,.3);
+      background: rgba(10,5,20,.55);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
     }
-    .winner-search-field input:focus { border-color:#d4a5ff; box-shadow:0 0 0 3px rgba(168,85,247,.16); }
-    .winner-search-icon { position:absolute; left:15px; color:#c49aff; font-size:18px; pointer-events:none; }
-    .winner-search-hint { margin:9px 0 0; color:#a997ba; font-size:11px; }
-    .winner-search-results { margin-top:18px; }
+
+    .winner-search-field input:focus {
+      border-color: #d4a5ff;
+      box-shadow: 0 0 0 3px rgba(168,85,247,.16);
+    }
+
+    .winner-search-icon {
+      position: absolute;
+      left: 15px;
+      color: #c49aff;
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    .winner-search-hint {
+      margin: 9px 0 0;
+      color: #a997ba;
+      font-size: 11px;
+    }
+
+    .winner-search-results {
+      margin-top: 18px;
+    }
+
     .personal-summary {
-      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 18px;
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
     }
-    .personal-stat { padding:13px; border-radius:12px; background:rgba(168,85,247,.1); border:1px solid rgba(212,181,255,.16); }
-    .personal-stat strong { display:block; color:#e2c8ff; font-size:clamp(20px,3vw,27px); line-height:1.2; }
-    .personal-stat span { display:block; margin-top:5px; color:var(--muted); font-size:11px; }
-    .personal-results-list { display:grid; gap:8px; }
+
+    .personal-stat {
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(168,85,247,.1);
+      border: 1px solid rgba(212,181,255,.16);
+    }
+
+    .personal-stat strong {
+      display: block;
+      color: #e2c8ff;
+      font-size: clamp(20px,3vw,27px);
+      line-height: 1.2;
+    }
+
+    .personal-stat span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .personal-results-list {
+      display: grid;
+      gap: 8px;
+    }
+
     .personal-result {
-      display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
-      padding:12px 13px; border-radius:11px; background:rgba(255,255,255,.035);
-      border:1px solid rgba(212,181,255,.12); font-size:12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 13px;
+      border-radius: 11px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(212,181,255,.12);
+      font-size: 12px;
     }
-    .personal-result-main { min-width:0; }
-    .personal-result-title { display:block; font-weight:800; color:#fff; overflow-wrap:anywhere; }
-    .personal-result-meta { display:block; margin-top:4px; color:var(--muted); }
-    .personal-result-reward { flex:0 0 auto; color:#e4c5ff; font-weight:800; text-align:right; white-space:nowrap; }
-    .personal-result a, .winner-list a { color:#e0bdff; text-decoration:none; overflow-wrap:anywhere; }
-    .personal-result a:hover, .winner-list a:hover { text-decoration:underline; }
-    .winner-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 13px; }
-    .winner-tools button, .winner-tools select {
-      min-height:37px; padding:8px 11px; border-radius:9px; border:1px solid rgba(212,181,255,.24);
-      background:rgba(255,255,255,.045); color:#f7efff; font:inherit; font-size:11px;
+
+    .personal-result-main {
+      min-width: 0;
     }
-    .winner-tools button { cursor:pointer; }
-    .winner-tools button:hover { border-color:#c49aff; background:rgba(168,85,247,.13); }
-    .winner-tools select option { background:#211331; color:#fff; }
-    .archive-toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:13px; }
+
+    .personal-result-title {
+      display: block;
+      font-weight: 800;
+      color: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .personal-result-meta {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    .personal-result-reward {
+      flex: 0 0 auto;
+      color: #e4c5ff;
+      font-weight: 800;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .personal-result a,
+    .winner-list a {
+      color: #e0bdff;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .personal-result a:hover,
+    .winner-list a:hover {
+      text-decoration: underline;
+    }
+
+    .winner-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 13px;
+    }
+
+    .winner-tools button,
+    .winner-tools select {
+      min-height: 37px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(212,181,255,.24);
+      background: rgba(255,255,255,.045);
+      color: #f7efff;
+      font: inherit;
+      font-size: 11px;
+    }
+
+    .winner-tools button {
+      cursor: pointer;
+    }
+
+    .winner-tools button:hover {
+      border-color: #c49aff;
+      background: rgba(168,85,247,.13);
+    }
+
+    .winner-tools select option {
+      background: #211331;
+      color: #fff;
+    }
+
+    .archive-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
     .archive-toolbar button {
-      padding:7px 10px; border-radius:8px; border:1px solid rgba(212,181,255,.22);
-      background:rgba(168,85,247,.08); color:#e9d9ff; font:inherit; font-size:11px; cursor:pointer;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(212,181,255,.22);
+      background: rgba(168,85,247,.08);
+      color: #e9d9ff;
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
     }
-    .archive-toolbar button:hover { background:rgba(168,85,247,.2); }
-    .archive-empty-filter { padding:14px; color:var(--muted); font-size:12px; text-align:center; }
-    .winner-list li { overflow-wrap:anywhere; }
+
+    .archive-toolbar button:hover {
+      background: rgba(168,85,247,.2);
+    }
+
+    .archive-empty-filter {
+      padding: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .winner-list li {
+      overflow-wrap: anywhere;
+    }
+
     @media(max-width:560px) {
-      .personal-summary { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
-      .personal-stat { padding:10px 8px; }
-      .personal-stat span { font-size:10px; }
-      .personal-result { flex-direction:column; gap:5px; }
-      .personal-result-reward { text-align:left; }
-      .winner-search-field input { font-size:16px; }
+      .personal-summary {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 6px;
+      }
+
+      .personal-stat {
+        padding: 10px 8px;
+      }
+
+      .personal-stat span {
+        font-size: 10px;
+      }
+
+      .personal-result {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .personal-result-reward {
+        text-align: left;
+      }
+
+      .winner-search-field input {
+        font-size: 16px;
+      }
     }
 
+    .all-contests-section {
+      margin: 22px 0 28px;
+    }
 
-    .all-contests-section { margin: 22px 0 28px; }
-    .all-contests { border:1px solid rgba(212,181,255,.28); border-radius:15px; overflow:hidden; background:rgba(255,255,255,.025); }
-    .all-contests > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px; cursor:pointer; list-style:none; font-weight:800; color:#f3d5ff; }
-    .all-contests > summary::-webkit-details-marker { display:none; }
-    .all-contests > summary:after { content:"＋"; color:#f28ce7; font-size:20px; }
-    .all-contests[open] > summary:after { content:"−"; }
-    .all-contests-hint { margin-left:auto; color:var(--muted); font-size:11px; font-weight:500; }
-    .all-contests-content { padding:0 14px 14px; }
-    .contest-group { margin-top:9px; border:1px solid rgba(180,130,255,.16); border-radius:10px; overflow:hidden; background:rgba(255,255,255,.02); }
-    .contest-group > summary { padding:12px 14px; cursor:pointer; font-size:13px; font-weight:700; }
-    .contest-group[open] > summary { color:#d4b5ff; }
-    .contest-group-content { padding:0 13px 12px; }
-    .contest-group-content .winner-list { margin-top:6px; }
-    .contest-group-meta { color:var(--muted); font-size:11px; margin:4px 0 8px; }
-    @media(max-width:520px) { .all-contests > summary { padding:15px 13px; font-size:13px; } .all-contests-hint { display:none; } }
+    .all-contests {
+      border: 1px solid rgba(212,181,255,.28);
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(255,255,255,.025);
+    }
+
+    .all-contests > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 800;
+      color: #f3d5ff;
+    }
+
+    .all-contests > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .all-contests > summary:after {
+      content: "＋";
+      color: #f28ce7;
+      font-size: 20px;
+    }
+
+    .all-contests[open] > summary:after {
+      content: "−";
+    }
+
+    .all-contests-hint {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .all-contests-content {
+      padding: 0 14px 14px;
+    }
+
+    .contest-group {
+      margin-top: 9px;
+      border: 1px solid rgba(180,130,255,.16);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,.02);
+    }
+
+    .contest-group > summary {
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contest-group[open] > summary {
+      color: #d4b5ff;
+    }
+
+    .contest-group-content {
+      padding: 0 13px 12px;
+    }
+
+    .contest-group-content .winner-list {
+      margin-top: 6px;
+    }
+
+    .contest-group-meta {
+      color: var(--muted);
+      font-size: 11px;
+      margin: 4px 0 8px;
+    }
+
+    @media(max-width:520px) {
+      .all-contests > summary {
+        padding: 15px 13px;
+        font-size: 13px;
+      }
+
+      .all-contests-hint {
+        display: none;
+      }
+    }
 
     /* Карточка-шаблон архива конкурсов */
-    .contest-cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; padding:2px 0 4px; }
-    .contest-card { position:relative; overflow:hidden; min-width:0; border:1px solid rgba(212,181,255,.24); border-radius:17px; background:linear-gradient(145deg,rgba(126,64,190,.17),rgba(255,255,255,.025) 58%),#1a1028; box-shadow:0 12px 30px rgba(0,0,0,.16); transition:transform .2s,border-color .2s,box-shadow .2s; }
-    .contest-card:hover { transform:translateY(-3px); border-color:rgba(242,140,231,.48); box-shadow:0 16px 34px rgba(0,0,0,.23),0 0 22px rgba(168,85,247,.10); }
-    .contest-card:before { content:""; position:absolute; width:150px; height:150px; right:-65px; top:-80px; border-radius:50%; background:rgba(242,140,231,.10); pointer-events:none; }
-    .contest-card-summary { position:relative; display:flex; align-items:center; gap:13px; padding:17px; cursor:pointer; list-style:none; }
-    .contest-card-summary::-webkit-details-marker { display:none; }
-    .contest-card-icon { display:grid; place-items:center; flex:0 0 46px; width:46px; height:46px; border-radius:14px; font-size:22px; background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(255,79,216,.13)); border:1px solid rgba(212,181,255,.22); }
-    .contest-card-info { display:grid; gap:3px; min-width:0; flex:1; }
-    .contest-card-kicker { color:#d49aff; font-size:9px; font-weight:800; letter-spacing:.16em; }
-    .contest-card-info strong { color:#fff; font-size:15px; line-height:1.3; }
-    .contest-card-info small { color:var(--muted); font-size:11px; }
-    .contest-card-arrow { color:#f28ce7; font-size:20px; transition:transform .2s; }
-    .contest-card[open] .contest-card-arrow { transform:rotate(45deg); }
-    .contest-card-content { position:relative; padding:0 17px 17px; }
-    .contest-card-divider { height:1px; margin:0 0 13px; background:linear-gradient(90deg,rgba(212,181,255,.24),transparent); }
-    .contest-card-description { margin:0 0 13px; color:#d4c5e4; font-size:12px; line-height:1.6; }
-    .contest-card-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0 0 13px; }
-    .contest-card-field { padding:9px 10px; border:1px solid rgba(212,181,255,.13); border-radius:10px; background:rgba(255,255,255,.035); min-width:0; }
-    .contest-card-field span { display:block; color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.08em; }
-    .contest-card-field strong { display:block; margin-top:3px; color:#f3dfff; font-size:11px; overflow-wrap:anywhere; }
-    .contest-card-template-note { display:flex; align-items:center; gap:7px; color:#bba8ce; font-size:10px; }
-    .contest-card-template-note:before { content:""; width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:#f28ce7; box-shadow:0 0 9px rgba(242,140,231,.7); }
-    @media(max-width:520px) { .contest-cards-grid { grid-template-columns:1fr; } .contest-card-summary { padding:14px; } .contest-card-content { padding:0 14px 14px; } }
+    .contest-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 14px;
+      padding: 2px 0 4px;
+    }
 
+    .contest-card {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      border: 1px solid rgba(212,181,255,.24);
+      border-radius: 17px;
+      background: linear-gradient(145deg,rgba(126,64,190,.17),rgba(255,255,255,.025) 58%),#1a1028;
+      box-shadow: 0 12px 30px rgba(0,0,0,.16);
+      transition: transform .2s,border-color .2s,box-shadow .2s;
+    }
+
+    .contest-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(242,140,231,.48);
+      box-shadow: 0 16px 34px rgba(0,0,0,.23),0 0 22px rgba(168,85,247,.10);
+    }
+
+    .contest-card:before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -65px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(242,140,231,.10);
+      pointer-events: none;
+    }
+
+    .contest-card-summary {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .contest-card-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .contest-card-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      font-size: 22px;
+      background: linear-gradient(135deg,rgba(168,85,247,.25),rgba(255,79,216,.13));
+      border: 1px solid rgba(212,181,255,.22);
+    }
+
+    .contest-card-info {
+      display: grid;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .contest-card-kicker {
+      color: #d49aff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+
+    .contest-card-info strong {
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    .contest-card-info small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contest-card-arrow {
+      color: #f28ce7;
+      font-size: 20px;
+      transition: transform .2s;
+    }
+
+    .contest-card[open] .contest-card-arrow {
+      transform: rotate(45deg);
+    }
+
+    .contest-card-content {
+      position: relative;
+      padding: 0 17px 17px;
+    }
+
+    .contest-card-divider {
+      height: 1px;
+      margin: 0 0 13px;
+      background: linear-gradient(90deg,rgba(212,181,255,.24),transparent);
+    }
+
+    .contest-card-description {
+      margin: 0 0 13px;
+      color: #d4c5e4;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .contest-card-fields {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 8px;
+      margin: 0 0 13px;
+    }
+
+    .contest-card-field {
+      padding: 9px 10px;
+      border: 1px solid rgba(212,181,255,.13);
+      border-radius: 10px;
+      background: rgba(255,255,255,.035);
+      min-width: 0;
+    }
+
+    .contest-card-field span {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .contest-card-field strong {
+      display: block;
+      margin-top: 3px;
+      color: #f3dfff;
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .contest-card-template-note {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #bba8ce;
+      font-size: 10px;
+    }
+
+    .contest-card-template-note:before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: #f28ce7;
+      box-shadow: 0 0 9px rgba(242,140,231,.7);
+    }
+
+    @media(max-width:520px) {
+      .contest-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contest-card-summary {
+        padding: 14px;
+      }
+
+      .contest-card-content {
+        padding: 0 14px 14px;
+      }
+    }
   </style>
 
   <meta property="og:type" content="website">
@@ -414,15 +822,14 @@
   <meta property="og:description" content="Архив победителей в активностях фан-проекта Аватарский KlipTok.">
   <meta property="og:locale" content="ru_RU">
 
-<style>
-@media screen and (max-width: 650px) {
-  body main .section-heading p {
-    font-size: 16px !important;
-    line-height: 1.45 !important;
-  }
-}
-</style>
-
+  <style>
+    @media screen and (max-width: 650px) {
+      body main .section-heading p {
+        font-size: 16px !important;
+        line-height: 1.45 !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -499,7 +906,10 @@
 
   <section class="all-contests-section" aria-labelledby="allContestsTitle">
     <details class="all-contests" id="allContests">
-      <summary id="allContestsTitle"><span>🏅 Архив конкурсов проекта</span><span class="all-contests-hint">Открыть список</span></summary>
+      <summary id="allContestsTitle">
+        <span>🏅 Архив конкурсов проекта</span>
+        <span class="all-contests-hint">Открыть список</span>
+      </summary>
       <div class="all-contests-content" id="allContestsContent"></div>
     </details>
   </section>
@@ -508,19 +918,29 @@
     <section class="archive-panel" aria-labelledby="gamesArchiveTitle">
       <h3 class="archive-panel-title" id="gamesArchiveTitle">🎮 Победители среди игр</h3>
       <div class="winner-tools">
-        <select id="gamesYearFilter" aria-label="Фильтр по году в архиве игр"><option value="">Все годы</option></select>
-        <select id="gamesMonthFilter" aria-label="Фильтр по месяцу в архиве игр"><option value="">Все месяцы</option></select>
+        <select id="gamesYearFilter" aria-label="Фильтр по году в архиве игр">
+          <option value="">Все годы</option>
+        </select>
+        <select id="gamesMonthFilter" aria-label="Фильтр по месяцу в архиве игр">
+          <option value="">Все месяцы</option>
+        </select>
         <button type="button" data-expand="gamesArchive">Развернуть всё</button>
         <button type="button" data-collapse="gamesArchive">Свернуть всё</button>
       </div>
-      <div id="gamesArchive"><p class="muted archive-message">Загружаем архив игр...</p></div>
+      <div id="gamesArchive">
+        <p class="muted archive-message">Загружаем архив игр...</p>
+      </div>
     </section>
 
     <section class="archive-panel" aria-labelledby="clipsArchiveTitle">
       <h3 class="archive-panel-title" id="clipsArchiveTitle">🎬 Победители среди клипов</h3>
       <div class="winner-tools">
-        <select id="clipsYearFilter" aria-label="Фильтр по году в архиве клипов"><option value="">Все годы</option></select>
-        <select id="clipsMonthFilter" aria-label="Фильтр по месяцу в архиве клипов"><option value="">Все месяцы</option></select>
+        <select id="clipsYearFilter" aria-label="Фильтр по году в архиве клипов">
+          <option value="">Все годы</option>
+        </select>
+        <select id="clipsMonthFilter" aria-label="Фильтр по месяцу в архиве клипов">
+          <option value="">Все месяцы</option>
+        </select>
         <select id="clipsCategoryFilter" aria-label="Фильтр по категории клипов">
           <option value="">Все категории</option>
           <option value="like">Лайки</option>
@@ -529,7 +949,9 @@
         <button type="button" data-expand="clipsArchive">Развернуть всё</button>
         <button type="button" data-collapse="clipsArchive">Свернуть всё</button>
       </div>
-      <div id="clipsArchive"><p class="muted archive-message">Загружаем архив клипов...</p></div>
+      <div id="clipsArchive">
+        <p class="muted archive-message">Загружаем архив клипов...</p>
+      </div>
     </section>
   </div>
 </section>
@@ -538,98 +960,241 @@
 <script>
 const CLIPS_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdR5W64XF83bj3Aic7qbLRAdrNKaP1gvLb3LH-d4-aW0HXNgu2AsDQagOKABYvCrjJwbW7krVjMftj/pub?gid=0&single=true&output=csv";
 const GAMES_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdR5W64XF83bj3Aic7qbLRAdrNKaP1gvLb3LH-d4-aW0HXNgu2AsDQagOKABYvCrjJwbW7krVjMftj/pub?gid=382425294&single=true&output=csv";
-const MONTH_NAMES = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+
+const MONTH_NAMES = [
+  "Январь","Февраль","Март","Апрель","Май","Июнь",
+  "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"
+];
+
 const FIRST_YEAR = 2024;
 const FIRST_MONTH = 4;
+
 let clipRecords = [];
 let gameRecords = [];
 
-function el(tag, className, text) {
+function el(tag, className, text){
+
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
 }
+
 function parseCSV(text) {
-  const rows=[]; let row=[]; let cell=""; let quoted=false;
-  for(let i=0;i<text.length;i++){
-    const char=text[i], next=text[i+1];
-    if(char === '"' && quoted && next === '"'){cell+='"';i++;}
-    else if(char === '"') quoted=!quoted;
-    else if(char === ',' && !quoted){row.push(cell.trim());cell='';}
-    else if((char==='\n'||char==='\r')&&!quoted){
-      if(char==='\r'&&next==='\n')i++;
-      row.push(cell.trim()); if(row.some(v=>v!==''))rows.push(row);
-      row=[];cell='';
-    } else cell+=char;
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i], next = text[i + 1];
+
+    if (char === '"' && quoted && next === '"') {
+      cell += '"';
+      i++;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === ',' && !quoted) {
+      row.push(cell.trim());
+      cell = '';
+    } else if ((char === '\n' || char === '\r') && !quoted) {
+      if (char === '\r' && next === '\n') i++;
+      row.push(cell.trim());
+      if (row.some(v => v !== '')) rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += char;
+    }
   }
-  row.push(cell.trim()); if(row.some(v=>v!==''))rows.push(row);
+
+  row.push(cell.trim());
+  if (row.some(v => v !== '')) rows.push(row);
+
   return rows;
 }
-function normalizeHeader(value){return String(value||'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/ё/g,'е');}
-function parseDate(value){
-  const text=String(value||'').trim();
-  let m=text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-  if(m){const day=+m[1],month=+m[2]-1,year=+m[3];if(month<0||month>11||day<1||day>new Date(year,month+1,0).getDate())return null;return{day,month,year};}
-  m=text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if(m){const year=+m[1],month=+m[2]-1,day=+m[3];if(month<0||month>11||day<1||day>new Date(year,month+1,0).getDate())return null;return{day,month,year};}
+
+function normalizeHeader(value) {
+  return String(value || '')
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .toLowerCase()
+    .replace(/ё/g, 'е');
+}
+
+function parseDate(value) {
+  const text = String(value || '').trim();
+  let m = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+
+  if (m) {
+    const day = +m[1], month = +m[2] - 1, year = +m[3];
+    if (month < 0 || month > 11 || day < 1 || day > new Date(year, month + 1, 0).getDate()) return null;
+    return { day, month, year };
+  }
+
+  m = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+
+  if (m) {
+    const year = +m[1], month = +m[2] - 1, day = +m[3];
+    if (month < 0 || month > 11 || day < 1 || day > new Date(year, month + 1, 0).getDate()) return null;
+    return { day, month, year };
+  }
+
   return null;
 }
-function formatDate(d){return String(d.day).padStart(2,'0')+'.'+String(d.month+1).padStart(2,'0')+'.'+d.year;}
-function dateKey(d){return d.year+'-'+String(d.month+1).padStart(2,'0')+'-'+String(d.day).padStart(2,'0');}
-function parseTokCoins(value){const cleaned=String(value||'').replace(/\s/g,'').replace(',','.').replace(/[^\d.-]/g,'');const amount=Number(cleaned);return Number.isFinite(amount)&&amount>0?amount:0;}
-function formatNumber(value){return new Intl.NumberFormat('ru-RU').format(value);}
-function isAllowedDate(date){
-  if(!date||date.year<FIRST_YEAR||(date.year===FIRST_YEAR&&date.month<FIRST_MONTH))return false;
-  const today=new Date();const recordDate=new Date(date.year,date.month,date.day);today.setHours(23,59,59,999);return recordDate<=today;
+
+function formatDate(d) {
+  return String(d.day).padStart(2, '0') + '.' +
+         String(d.month + 1).padStart(2, '0') + '.' + d.year;
 }
-async function fetchSheet(url){
-  const response=await fetch(url,{cache:'no-store'});
-  if(!response.ok)throw new Error('Google Таблица ответила ошибкой: '+response.status);
-  const csv=await response.text();
-  if(!csv.trim()||csv.trim().startsWith('<!DOCTYPE'))throw new Error('Вместо CSV получен пустой ответ или HTML-страница.');
-  const rows=parseCSV(csv);if(!rows.length)throw new Error('Таблица не содержит данных.');return rows;
+
+function dateKey(d) {
+  return d.year + '-' + String(d.month + 1).padStart(2, '0') + '-' + String(d.day).padStart(2, '0');
 }
-function findColumn(headers,names){return headers.findIndex(header=>names.includes(header));}
-function parseClips(rows){
-  const h=rows[0].map(normalizeHeader);
-  const di=findColumn(h,['дата клипа']),ci=findColumn(h,['категория']),wi=findColumn(h,['победитель']),ti=findColumn(h,['токкоины','количество токкоинов']);
-  if(di<0||ci<0||wi<0)throw new Error('В таблице клипов нужны столбцы: Дата клипа, Категория, Победитель.');
-  const out=[];
-  rows.slice(1).forEach(row=>{
-    const date=parseDate(row[di]),cat=normalizeHeader(row[ci]),winner=String(row[wi]||'').trim();
-    if(!date||!winner||!isAllowedDate(date))return;
-    let category=null;if(/^лайк(и|ов)?$/.test(cat))category='like';if(/^коммент(арий|арии|а|ов)?$/.test(cat))category='comment';
-    if(!category)return;
-    out.push({date,category,winner,tokCoins:ti<0?0:parseTokCoins(row[ti]),type:'clips'});
+
+function parseTokCoins(value) {
+  const cleaned = String(value || '')
+    .replace(/\s/g, '')
+    .replace(',', '.')
+    .replace(/[^\d.-]/g, '');
+
+  const amount = Number(cleaned);
+  return Number.isFinite(amount) && amount > 0 ? amount : 0;
+}
+
+function formatNumber(value) {
+  return new Intl.NumberFormat('ru-RU').format(value);
+}
+
+function isAllowedDate(date) {
+  if (!date || date.year < FIRST_YEAR || (date.year === FIRST_YEAR && date.month < FIRST_MONTH)) return false;
+
+  const today = new Date();
+  const recordDate = new Date(date.year, date.month, date.day);
+  today.setHours(23, 59, 59, 999);
+
+  return recordDate <= today;
+}
+
+async function fetchSheet(url) {
+  const response = await fetch(url, { cache: 'no-store' });
+
+  if (!response.ok) throw new Error('Google Таблица ответила ошибкой: ' + response.status);
+
+  const csv = await response.text();
+
+  if (!csv.trim() || csv.trim().startsWith('<!DOCTYPE')) {
+    throw new Error('Вместо CSV получен пустой ответ или HTML-страница.');
+  }
+
+  const rows = parseCSV(csv);
+  if (!rows.length) throw new Error('Таблица не содержит данных.');
+
+  return rows;
+}
+
+function findColumn(headers, names) {
+  return headers.findIndex(header => names.includes(header));
+}
+
+function parseClips(rows) {
+  const h = rows[0].map(normalizeHeader);
+  const di = findColumn(h, ['дата клипа']);
+  const ci = findColumn(h, ['категория']);
+  const wi = findColumn(h, ['победитель']);
+  const ti = findColumn(h, ['токкоины', 'количество токкоинов']);
+
+  if (di < 0 || ci < 0 || wi < 0) {
+    throw new Error('В таблице клипов нужны столбцы: Дата клипа, Категория, Победитель.');
+  }
+
+  const out = [];
+
+  rows.slice(1).forEach(row => {
+    const date = parseDate(row[di]);
+    const cat = normalizeHeader(row[ci]);
+    const winner = String(row[wi] || '').trim();
+
+    if (!date || !winner || !isAllowedDate(date)) return;
+
+    let category = null;
+    if (/^лайк(и|ов)?$/.test(cat)) category = 'like';
+    if (/^коммент(арий|арии|а|ов)?$/.test(cat)) category = 'comment';
+    if (!category) return;
+
+    out.push({
+      date,
+      category,
+      winner,
+      tokCoins: ti < 0 ? 0 : parseTokCoins(row[ti]),
+      type: 'clips'
+    });
   });
+
   return out;
 }
-function parseGames(rows){
-  const h=rows[0].map(normalizeHeader);
-  const di=findColumn(h,['дата игры']),gi=findColumn(h,['название игры']),wi=findColumn(h,['победитель']),ti=findColumn(h,['токкоины','количество токкоинов']);
-  if(di<0||gi<0||wi<0||ti<0)throw new Error('В таблице игр нужны столбцы: Дата игры, Название игры, Победитель, ТокКоины.');
-  const out=[];
-  rows.slice(1).forEach(row=>{
-    const date=parseDate(row[di]),game=String(row[gi]||'').trim(),winner=String(row[wi]||'').trim();
-    if(!date||!game||!winner||!isAllowedDate(date))return;
-    out.push({date,game,winner,tokCoins:parseTokCoins(row[ti]),type:'games'});
+
+function parseGames(rows) {
+  const h = rows[0].map(normalizeHeader);
+  const di = findColumn(h, ['дата игры']);
+  const gi = findColumn(h, ['название игры']);
+  const wi = findColumn(h, ['победитель']);
+  const ti = findColumn(h, ['токкоины', 'количество токкоинов']);
+
+  if (di < 0 || gi < 0 || wi < 0 || ti < 0) {
+    throw new Error('В таблице игр нужны столбцы: Дата игры, Название игры, Победитель, ТокКоины.');
+  }
+
+  const out = [];
+
+  rows.slice(1).forEach(row => {
+    const date = parseDate(row[di]);
+    const game = String(row[gi] || '').trim();
+    const winner = String(row[wi] || '').trim();
+
+    if (!date || !game || !winner || !isAllowedDate(date)) return;
+
+    out.push({
+      date,
+      game,
+      winner,
+      tokCoins: parseTokCoins(row[ti]),
+      type: 'games'
+    });
   });
+
   return out;
 }
-function winnerSearchText(value){
-  return String(value||'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[^a-zа-яё0-9]/gi,'');
+
+function winnerSearchText(value) {
+  return String(value || '')
+    .toLocaleLowerCase('ru-RU')
+    .replace(/ё/g, 'е')
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/[^a-zа-яё0-9]/gi, '');
 }
-function winnerLink(value){
-  const text=String(value||'').trim();
-  const match=text.match(/https?:\/\/(?:www\.)?(?:vk\.ru|vk\.com)\/[^\s,;]+/i);
-  return match?match[0].replace(/[).]+$/,''):null;
+
+function winnerLink(value) {
+  const text = String(value || '').trim();
+  const match = text.match(/https?:\/\/(?:www\.)?(?:vk\.ru|vk\.com)\/[^\s,;]+/i);
+  return match ? match[0].replace(/[).]+$/, '') : null;
 }
-function addWinnerName(parent,value){
-  const url=winnerLink(value);
-  if(url){const a=el('a','',value);a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.appendChild(a);}
-  else parent.textContent=value;
+
+function addWinnerName(parent, value) {
+  const url = winnerLink(value);
+
+  if (url) {
+    const a = el('a', '', value);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    parent.appendChild(a);
+  } else {
+    parent.textContent = value;
+  }
 }
+
 const historicalContestRecords = (() => {
   const contests = [
     {date:'14.06.2024', coins:30, type:'historical', contest:'Конкурс репостов (13.06.2024—14.06.2024)', winners:['https://vk.ru/id827663853','https://vk.ru/id412805519','https://vk.ru/id797406841','https://vk.ru/id353653081','https://vk.ru/id854163271','https://vk.ru/id427086636','https://vk.ru/id823290571','https://vk.ru/id775038891','https://vk.ru/id286804649','https://vk.ru/id362472657','https://vk.ru/id120385790','https://vk.ru/id181296151','https://vk.ru/id390391568','https://vk.ru/id829723673','https://vk.ru/id205669006','https://vk.ru/id210528856','https://vk.ru/id464666343','https://vk.ru/id842381201','https://vk.ru/id485837279','https://vk.ru/id735351033']},
@@ -644,98 +1209,273 @@ const historicalContestRecords = (() => {
     {date:'07.02.2025', coins:50, type:'historical', contest:'Коллаборация с Аватарской удачей — викторина', winners:['https://vk.ru/id377187380','https://vk.ru/id615517078','https://vk.ru/id544341659','https://vk.ru/id495335209','https://vk.ru/id202173077','https://vk.ru/id132204834','https://vk.ru/id490860457','https://vk.ru/id186043201','https://vk.ru/id446728608','https://vk.ru/id329280693']},
     {date:'11.03.2025', coins:50, type:'historical', contest:'Конкурс репостов (07.03.2025—11.03.2025)', winners:['https://vk.ru/id413051285','https://vk.ru/id534289876','https://vk.ru/id495148167','https://vk.ru/id383762660','https://vk.ru/id513471645','https://vk.ru/id485837279','https://vk.ru/id534123351','https://vk.ru/id342271282','https://vk.ru/id535334252','https://vk.ru/id264214220','https://vk.ru/id370246327','https://vk.ru/id555933094','https://vk.ru/id609742122','https://vk.ru/id1027164542','https://vk.ru/id455046245']}
   ];
+
   return contests.flatMap(contest => {
-    const date=parseDate(contest.date);
-    return contest.winners.map(winner=>({date, winner, tokCoins:contest.coins, type:'games', game:contest.contest}));
+    const date = parseDate(contest.date);
+    return contest.winners.map(winner => ({
+      date,
+      winner,
+      tokCoins: contest.coins,
+      type: 'games',
+      game: contest.contest
+    }));
   });
 })();
-function allRecords(){return [...gameRecords,...clipRecords,...historicalContestRecords];}
-function groupByDate(records){
-  const years=new Map();
-  records.forEach(r=>{
-    const {year,month}=r.date;if(!years.has(year))years.set(year,new Map());
-    const months=years.get(year);if(!months.has(month))months.set(month,new Map());
-    const dates=months.get(month),key=dateKey(r.date);
-    if(!dates.has(key))dates.set(key,{date:r.date,records:[]});
+
+function allRecords() {
+  return [...gameRecords, ...clipRecords, ...historicalContestRecords];
+}
+
+function groupByDate(records) {
+  const years = new Map();
+
+  records.forEach(r => {
+    const {year, month} = r.date;
+
+    if (!years.has(year)) years.set(year, new Map());
+
+    const months = years.get(year);
+
+    if (!months.has(month)) months.set(month, new Map());
+
+    const dates = months.get(month);
+    const key = dateKey(r.date);
+
+    if (!dates.has(key)) dates.set(key, {date: r.date, records: []});
+
     dates.get(key).records.push(r);
-  });return years;
+  });
+
+  return years;
 }
-function makeWinnerList(records,showCoins){
-  const list=el('ul','winner-list');
-  records.forEach(record=>{
-    const li=el('li');
-    addWinnerName(li,record.winner);
-    if(showCoins&&record.tokCoins){li.appendChild(document.createTextNode(' — '+formatNumber(record.tokCoins)+' ТокКоинов'));}
+
+function makeWinnerList(records, showCoins) {
+  const list = el('ul', 'winner-list');
+
+  records.forEach(record => {
+    const li = el('li');
+    addWinnerName(li, record.winner);
+
+    if (showCoins && record.tokCoins) {
+      li.appendChild(document.createTextNode(' — ' + formatNumber(record.tokCoins) + ' ТокКоинов'));
+    }
+
     list.appendChild(li);
-  });return list;
+  });
+
+  return list;
 }
-function renderTree(container,records,type){
+
+/* =========================================================
+   ОБНОВЛЁННАЯ ФУНКЦИЯ АРХИВА
+
+   Теперь дата раскрывает оба списка сразу.
+   Категории клипов больше не требуют отдельного нажатия.
+   ========================================================= */
+
+function renderTree(container, records, type) {
   container.replaceChildren();
-  if(!records.length){container.appendChild(el('p','muted archive-message','По выбранным фильтрам результатов нет.'));return;}
-  const years=groupByDate(records);
-  [...years.keys()].sort((a,b)=>b-a).forEach(year=>{
-    const yd=el('details','archive-year');yd.appendChild(el('summary','',year+' год'));
-    const yc=el('div','archive-year-content'),months=years.get(year);
-    [...months.keys()].sort((a,b)=>b-a).forEach(month=>{
-      const md=el('details','archive-month');md.appendChild(el('summary','',MONTH_NAMES[month]));
-      const mc=el('div','archive-month-content'),dates=months.get(month);
-      [...dates.values()].sort((a,b)=>b.date.day-a.date.day).forEach(group=>{
-        const dd=el('details','archive-date');dd.appendChild(el('summary','',formatDate(group.date)));
-        const dc=el('div','archive-date-content');
-        if(type==='clips'){
-          [['like','❤️ Победители среди поставивших лайк'],['comment','💬 Победители среди оставивших комментарий']].forEach(([cat,label])=>{
-            const subset=group.records.filter(r=>r.category===cat);
-            if(!subset.length)return;
-            const gd=el('details','archive-game');gd.appendChild(el('summary','',label));gd.appendChild(makeWinnerList(subset,false));dc.appendChild(gd);
-          });
-        }else{
-          const games=new Map();group.records.forEach(r=>{if(!games.has(r.game))games.set(r.game,[]);games.get(r.game).push(r);});
-          [...games.keys()].sort((a,b)=>a.localeCompare(b,'ru')).forEach(name=>{
-            const gd=el('details','archive-game');gd.appendChild(el('summary','',name));gd.appendChild(makeWinnerList(games.get(name),true));dc.appendChild(gd);
-          });
-        }
-        dd.appendChild(dc);mc.appendChild(dd);
-      });
-      md.appendChild(mc);yc.appendChild(md);
+
+  if (!records.length) {
+    container.appendChild(
+      el('p', 'muted archive-message', 'По выбранным фильтрам результатов нет.')
+    );
+    return;
+  }
+
+  const years = groupByDate(records);
+
+  [...years.keys()].sort((a, b) => b - a).forEach(year => {
+    const yd = el('details', 'archive-year');
+    yd.appendChild(el('summary', '', year + ' год'));
+
+    const yc = el('div', 'archive-year-content');
+    const months = years.get(year);
+
+    [...months.keys()].sort((a, b) => b - a).forEach(month => {
+      const md = el('details', 'archive-month');
+      md.appendChild(el('summary', '', MONTH_NAMES[month]));
+
+      const mc = el('div', 'archive-month-content');
+      const dates = months.get(month);
+
+      [...dates.values()]
+        .sort((a, b) => b.date.day - a.date.day)
+        .forEach(group => {
+          const dd = el('details', 'archive-date');
+          dd.appendChild(el('summary', '', formatDate(group.date)));
+
+          const dc = el('div', 'archive-date-content');
+
+          if (type === 'clips') {
+            const categories = [
+              ['like', '❤️ Победители среди поставивших лайк'],
+              ['comment', '💬 Победители среди оставивших комментарий']
+            ];
+
+            categories.forEach(([cat, label]) => {
+              const subset = group.records.filter(r => r.category === cat);
+
+              if (!subset.length) return;
+
+              const block = el('div', 'archive-game');
+              block.appendChild(el('div', '', label));
+              block.appendChild(makeWinnerList(subset, false));
+
+              dc.appendChild(block);
+            });
+
+          } else {
+            const games = new Map();
+
+            group.records.forEach(r => {
+              if (!games.has(r.game)) games.set(r.game, []);
+              games.get(r.game).push(r);
+            });
+
+            [...games.keys()]
+              .sort((a, b) => a.localeCompare(b, 'ru'))
+              .forEach(name => {
+                const block = el('div', 'archive-game');
+                block.appendChild(el('div', '', name));
+                block.appendChild(makeWinnerList(games.get(name), true));
+
+                dc.appendChild(block);
+              });
+          }
+
+          dd.appendChild(dc);
+          mc.appendChild(dd);
+        });
+
+      md.appendChild(mc);
+      yc.appendChild(md);
     });
-    yd.appendChild(yc);container.appendChild(yd);
+
+    yd.appendChild(yc);
+    container.appendChild(yd);
   });
 }
-function renderGamesTop3(records){
-  const c=document.getElementById('gamesTop3');c.replaceChildren();
-  c.appendChild(el('h4','games-top3-title','🏆 Топ-3 победителей среди игр'));
-  if(!records.length){c.appendChild(el('p','muted archive-message','Пока нет данных для рейтинга.'));return;}
-  const people=new Map();
-  records.forEach(r=>{const key=winnerSearchText(r.winner);if(!people.has(key))people.set(key,{name:r.winner,wins:0});people.get(key).wins++;});
-  const sorted=[...people.values()].sort((a,b)=>b.wins-a.wins||a.name.localeCompare(b.name,'ru'));
-  const shown=sorted.filter((p,i)=>i<3||p.wins===sorted[2]?.wins);
-  const table=el('table','games-top3-table'),thead=el('thead'),hr=el('tr');
-  ['Место','Победитель','Количество побед'].forEach(x=>hr.appendChild(el('th','',x)));thead.appendChild(hr);table.appendChild(thead);
-  const tbody=el('tbody');let place=0,prev=null;
-  shown.forEach((p,i)=>{if(p.wins!==prev)place=i+1;prev=p.wins;const tr=el('tr'),medal=place===1?'🥇':place===2?'🥈':place===3?'🥉':String(place);tr.append(el('td','games-top3-place',medal));const name=el('td');addWinnerName(name,p.name);tr.append(name,el('td','',formatNumber(p.wins)));tbody.appendChild(tr);});
-  table.appendChild(tbody);c.appendChild(table);
+
+function renderGamesTop3(records) {
+  const c = document.getElementById('gamesTop3');
+  c.replaceChildren();
+  c.appendChild(el('h4', 'games-top3-title', '🏆 Топ-3 победителей среди игр'));
+
+  if (!records.length) {
+    c.appendChild(el('p', 'muted archive-message', 'Пока нет данных для рейтинга.'));
+    return;
+  }
+
+  const people = new Map();
+
+  records.forEach(r => {
+    const key = winnerSearchText(r.winner);
+    if (!people.has(key)) people.set(key, {name: r.winner, wins: 0});
+    people.get(key).wins++;
+  });
+
+  const sorted = [...people.values()].sort((a, b) =>
+    b.wins - a.wins || a.name.localeCompare(b.name, 'ru')
+  );
+
+  const shown = sorted.filter((p, i) => i < 3 || p.wins === sorted[2]?.wins);
+
+  const table = el('table', 'games-top3-table');
+  const thead = el('thead');
+  const hr = el('tr');
+
+  ['Место', 'Победитель', 'Количество побед'].forEach(x => hr.appendChild(el('th', '', x)));
+
+  thead.appendChild(hr);
+  table.appendChild(thead);
+
+  const tbody = el('tbody');
+  let place = 0, prev = null;
+
+  shown.forEach((p, i) => {
+    if (p.wins !== prev) place = i + 1;
+    prev = p.wins;
+
+    const tr = el('tr');
+    const medal = place === 1 ? '🥇' : place === 2 ? '🥈' : place === 3 ? '🥉' : String(place);
+
+    tr.append(el('td', 'games-top3-place', medal));
+
+    const name = el('td');
+    addWinnerName(name, p.name);
+
+    tr.append(name, el('td', '', formatNumber(p.wins)));
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  c.appendChild(table);
 }
 
-function renderClipsTop3(records){
-  const c=document.getElementById('clipsTop3');c.replaceChildren();
-  c.appendChild(el('h4','games-top3-title','🎬 Топ-3 победителей по клипам'));
-  if(!records.length){c.appendChild(el('p','muted archive-message','Пока нет данных для рейтинга.'));return;}
-  const people=new Map();
-  records.forEach(r=>{const key=winnerSearchText(r.winner);if(!people.has(key))people.set(key,{name:r.winner,wins:0});people.get(key).wins++;});
-  const sorted=[...people.values()].sort((a,b)=>b.wins-a.wins||a.name.localeCompare(b.name,'ru'));
-  const shown=sorted.filter((p,i)=>i<3||p.wins===sorted[2]?.wins);
-  const table=el('table','games-top3-table'),thead=el('thead'),hr=el('tr');
-  ['Место','Победитель','Побед в клипах'].forEach(x=>hr.appendChild(el('th','',x)));thead.appendChild(hr);table.appendChild(thead);
-  const tbody=el('tbody');let place=0,prev=null;
-  shown.forEach((p,i)=>{if(p.wins!==prev)place=i+1;prev=p.wins;const tr=el('tr'),medal=place===1?'🥇':place===2?'🥈':place===3?'🥉':String(place);tr.append(el('td','games-top3-place',medal));const name=el('td');addWinnerName(name,p.name);tr.append(name,el('td','',formatNumber(p.wins)));tbody.appendChild(tr);});
-  table.appendChild(tbody);c.appendChild(table);
+function renderClipsTop3(records) {
+  const c = document.getElementById('clipsTop3');
+  c.replaceChildren();
+  c.appendChild(el('h4', 'games-top3-title', '🎬 Топ-3 победителей по клипам'));
+
+  if (!records.length) {
+    c.appendChild(el('p', 'muted archive-message', 'Пока нет данных для рейтинга.'));
+    return;
+  }
+
+  const people = new Map();
+
+  records.forEach(r => {
+    const key = winnerSearchText(r.winner);
+    if (!people.has(key)) people.set(key, {name: r.winner, wins: 0});
+    people.get(key).wins++;
+  });
+
+  const sorted = [...people.values()].sort((a, b) =>
+    b.wins - a.wins || a.name.localeCompare(b.name, 'ru')
+  );
+
+  const shown = sorted.filter((p, i) => i < 3 || p.wins === sorted[2]?.wins);
+
+  const table = el('table', 'games-top3-table');
+  const thead = el('thead');
+  const hr = el('tr');
+
+  ['Место', 'Победитель', 'Побед в клипах'].forEach(x => hr.appendChild(el('th', '', x)));
+
+  thead.appendChild(hr);
+  table.appendChild(thead);
+
+  const tbody = el('tbody');
+  let place = 0, prev = null;
+
+  shown.forEach((p, i) => {
+    if (p.wins !== prev) place = i + 1;
+    prev = p.wins;
+
+    const tr = el('tr');
+    const medal = place === 1 ? '🥇' : place === 2 ? '🥈' : place === 3 ? '🥉' : String(place);
+
+    tr.append(el('td', 'games-top3-place', medal));
+
+    const name = el('td');
+    addWinnerName(name, p.name);
+
+    tr.append(name, el('td', '', formatNumber(p.wins)));
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  c.appendChild(table);
 }
-function renderAllContests(){
-  const root=document.getElementById('allContestsContent');
-  if(!root)return;
+
+function renderAllContests() {
+  const root = document.getElementById('allContestsContent');
+  if (!root) return;
+
   root.replaceChildren();
 
-  const contests=[
+  const contests = [
     {
       title:'Конкурс репостов', icon:'🔁', dates:'13.06.2024 — 14.06.2024', format:'Репосты', reward:'30 ТокКоинов',
       winners:['https://vk.ru/id827663853','https://vk.ru/id412805519','https://vk.ru/id797406841','https://vk.ru/id353653081','https://vk.ru/id854163271','https://vk.ru/id427086636','https://vk.ru/id823290571','https://vk.ru/id775038891','https://vk.ru/id286804649','https://vk.ru/id362472657','https://vk.ru/id120385790','https://vk.ru/id181296151','https://vk.ru/id390391568','https://vk.ru/id829723673','https://vk.ru/id205669006','https://vk.ru/id210528856','https://vk.ru/id464666343','https://vk.ru/id842381201','https://vk.ru/id485837279','https://vk.ru/id735351033']
@@ -782,137 +1522,274 @@ function renderAllContests(){
     }
   ];
 
-  const grid=el('div','contest-cards-grid');
-  contests.forEach(contest=>{
-    const card=el('details','contest-card');
-    const summary=el('summary','contest-card-summary');
-    const icon=el('span','contest-card-icon',contest.icon);
-    const info=el('span','contest-card-info');
-    info.appendChild(el('span','contest-card-kicker','АРХИВ КОНКУРСОВ'));
-    info.appendChild(el('strong','',contest.title));
-    info.appendChild(el('small','',contest.dates));
-    const arrow=el('span','contest-card-arrow','＋');
-    summary.append(icon,info,arrow);
+  const grid = el('div', 'contest-cards-grid');
+
+  contests.forEach(contest => {
+    const card = el('details', 'contest-card');
+    const summary = el('summary', 'contest-card-summary');
+    const icon = el('span', 'contest-card-icon', contest.icon);
+    const info = el('span', 'contest-card-info');
+
+    info.appendChild(el('span', 'contest-card-kicker', 'АРХИВ КОНКУРСОВ'));
+    info.appendChild(el('strong', '', contest.title));
+    info.appendChild(el('small', '', contest.dates));
+
+    const arrow = el('span', 'contest-card-arrow', '＋');
+    summary.append(icon, info, arrow);
     card.appendChild(summary);
 
-    const content=el('div','contest-card-content');
-    content.appendChild(el('div','contest-card-divider'));
-    content.appendChild(el('p','contest-card-description','Результаты завершённого конкурса и список участников, получивших награду.'));
-    const fields=el('div','contest-card-fields');
-    const field=(label,value)=>{
-      const box=el('div','contest-card-field');
-      box.append(el('span','',label),el('strong','',value));
+    const content = el('div', 'contest-card-content');
+    content.appendChild(el('div', 'contest-card-divider'));
+    content.appendChild(el('p', 'contest-card-description', 'Результаты завершённого конкурса и список участников, получивших награду.'));
+
+    const fields = el('div', 'contest-card-fields');
+
+    const field = (label, value) => {
+      const box = el('div', 'contest-card-field');
+      box.append(el('span', '', label), el('strong', '', value));
       return box;
     };
-    fields.append(field('Даты проведения',contest.dates),field('Формат конкурса',contest.format));
-    fields.append(field('Количество победителей',String(contest.winners.length)),field('Награда',contest.reward));
+
+    fields.append(field('Даты проведения', contest.dates), field('Формат конкурса', contest.format));
+    fields.append(field('Количество победителей', String(contest.winners.length)), field('Награда', contest.reward));
     content.appendChild(fields);
-    content.appendChild(el('div','contest-card-template-note','Победители:'));
-    const list=el('ol','winner-list');
-    contest.winners.forEach(url=>{
-      const li=el('li');
-      const a=el('a','',url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';
-      li.appendChild(a);list.appendChild(li);
+    content.appendChild(el('div', 'contest-card-template-note', 'Победители:'));
+
+    const list = el('ol', 'winner-list');
+
+    contest.winners.forEach(url => {
+      const li = el('li');
+      const a = el('a', '', url);
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      li.appendChild(a);
+      list.appendChild(li);
     });
+
     content.appendChild(list);
     card.appendChild(content);
     grid.appendChild(card);
   });
+
   root.appendChild(grid);
 }
-function updateStatistics(){
-  const records=allRecords(),coins=records.reduce((s,r)=>s+(r.tokCoins||0),0);
-  const unique=new Set(records.map(r=>winnerSearchText(r.winner))).size;
-  const days=new Set(records.map(r=>dateKey(r.date))).size;
-  document.getElementById('totalTokCoins').textContent=formatNumber(coins);
-  document.getElementById('totalAwards').textContent=formatNumber(records.length);
-  document.getElementById('uniqueWinners').textContent=formatNumber(unique);
-  document.getElementById('resultDays').textContent=formatNumber(days);
+
+function updateStatistics() {
+  const records = allRecords();
+  const coins = records.reduce((s, r) => s + (r.tokCoins || 0), 0);
+  const unique = new Set(records.map(r => winnerSearchText(r.winner))).size;
+  const days = new Set(records.map(r => dateKey(r.date))).size;
+
+  document.getElementById('totalTokCoins').textContent = formatNumber(coins);
+  document.getElementById('totalAwards').textContent = formatNumber(records.length);
+  document.getElementById('uniqueWinners').textContent = formatNumber(unique);
+  document.getElementById('resultDays').textContent = formatNumber(days);
 }
-function fillYearSelect(id,records){
-  const select=document.getElementById(id),old=select.value;
-  select.replaceChildren(new Option('Все годы',''));
-  [...new Set(records.map(r=>r.date.year))].sort((a,b)=>b-a).forEach(y=>select.add(new Option(y+' год',String(y))));
-  select.value=old;
+
+function fillYearSelect(id, records) {
+  const select = document.getElementById(id);
+  const old = select.value;
+
+  select.replaceChildren(new Option('Все годы', ''));
+
+  [...new Set(records.map(r => r.date.year))]
+    .sort((a, b) => b - a)
+    .forEach(y => select.add(new Option(y + ' год', String(y)));
+
+  select.value = old;
 }
-function fillMonthSelect(id){
-  const select=document.getElementById(id),old=select.value;
-  select.replaceChildren(new Option('Все месяцы',''));
-  MONTH_NAMES.forEach((name,index)=>select.add(new Option(name,String(index))));
-  select.value=old;
+
+function fillMonthSelect(id) {
+  const select = document.getElementById(id);
+  const old = select.value;
+
+  select.replaceChildren(new Option('Все месяцы', ''));
+
+  MONTH_NAMES.forEach((name, index) => select.add(new Option(name, String(index))));
+
+  select.value = old;
 }
-function applyArchiveFilters(type){
-  const isGames=type==='games',records=isGames?gameRecords:clipRecords;
-  const year=document.getElementById(isGames?'gamesYearFilter':'clipsYearFilter').value;
-  const month=document.getElementById(isGames?'gamesMonthFilter':'clipsMonthFilter').value;
-  const category=isGames?'':document.getElementById('clipsCategoryFilter').value;
-  const filtered=records.filter(r=>(!year||String(r.date.year)===year)&&(!month||String(r.date.month)===month)&&(!category||r.category===category));
-  renderTree(document.getElementById(isGames?'gamesArchive':'clipsArchive'),filtered,type);
+
+function applyArchiveFilters(type) {
+  const isGames = type === 'games';
+  const records = isGames ? gameRecords : clipRecords;
+
+  const year = document.getElementById(isGames ? 'gamesYearFilter' : 'clipsYearFilter').value;
+  const month = document.getElementById(isGames ? 'gamesMonthFilter' : 'clipsMonthFilter').value;
+  const category = isGames ? '' : document.getElementById('clipsCategoryFilter').value;
+
+  const filtered = records.filter(r =>
+    (!year || String(r.date.year) === year) &&
+    (!month || String(r.date.month) === month) &&
+    (!category || r.category === category)
+  );
+
+  renderTree(document.getElementById(isGames ? 'gamesArchive' : 'clipsArchive'), filtered, type);
 }
-function expandArchive(id,open){
-  const root=document.getElementById(id);root.querySelectorAll('details').forEach(d=>d.open=open);
+
+function expandArchive(id, open) {
+  const root = document.getElementById(id);
+  root.querySelectorAll('details').forEach(d => d.open = open);
 }
-function renderPersonalSearch(){
-  const input=document.getElementById('winnerSearchInput'),box=document.getElementById('winnerSearchResults');
-  const raw=input.value.trim();box.replaceChildren();
-  if(!raw)return;
-  const query=winnerSearchText(raw);
-  if(query.length<2){box.appendChild(el('p','archive-message','Введи хотя бы два символа для поиска.'));return;}
-  const matches=allRecords().filter(r=>winnerSearchText(r.winner).includes(query));
-  if(!matches.length){box.appendChild(el('p','archive-message','Совпадений не найдено. Проверь написание имени, VK ID или ссылки.'));return;}
-  const coins=matches.reduce((s,r)=>s+(r.tokCoins||0),0);
-  const summary=el('div','personal-summary');
-  [[formatNumber(matches.length),'Награждений'],[formatNumber(coins),'ТокКоинов по архиву'],[formatNumber(new Set(matches.map(r=>dateKey(r.date))).size),'Дней с наградами']].forEach(([v,l])=>{const card=el('div','personal-stat');card.append(el('strong','',v),el('span','',l));summary.appendChild(card);});
-  box.appendChild(el('h3','','Результаты поиска'));box.appendChild(summary);
-  const list=el('div','personal-results-list');
-  matches.sort((a,b)=>dateKey(b.date).localeCompare(dateKey(a.date)));
-  matches.forEach(r=>{
-    const item=el('div','personal-result'),main=el('div','personal-result-main');
-    const title=el('span','personal-result-title');addWinnerName(title,r.winner);
-    const activity=r.type==='games'?'Игра: '+r.game:(r.category==='like'?'Лайк на клип':'Комментарий к клипу');
-    main.append(title,el('span','personal-result-meta',formatDate(r.date)+' · '+activity));
-    const reward=el('span','personal-result-reward',r.tokCoins?formatNumber(r.tokCoins)+' ТокКоинов':'Награда в таблице не указана');
-    item.append(main,reward);list.appendChild(item);
+
+function renderPersonalSearch() {
+  const input = document.getElementById('winnerSearchInput');
+  const box = document.getElementById('winnerSearchResults');
+
+  const raw = input.value.trim();
+  box.replaceChildren();
+
+  if (!raw) return;
+
+  const query = winnerSearchText(raw);
+
+  if (query.length < 2) {
+    box.appendChild(el('p', 'archive-message', 'Введи хотя бы два символа для поиска.'));
+    return;
+  }
+
+  const matches = allRecords().filter(r => winnerSearchText(r.winner).includes(query));
+
+  if (!matches.length) {
+    box.appendChild(el('p', 'archive-message', 'Совпадений не найдено. Проверь написание имени, VK ID или ссылки.'));
+    return;
+  }
+
+  const coins = matches.reduce((s, r) => s + (r.tokCoins || 0), 0);
+  const summary = el('div', 'personal-summary');
+
+  [
+    [formatNumber(matches.length), 'Награждений'],
+    [formatNumber(coins), 'ТокКоинов по архиву'],
+    [formatNumber(new Set(matches.map(r => dateKey(r.date))).size), 'Дней с наградами']
+  ].forEach(([v, l]) => {
+    const card = el('div', 'personal-stat');
+    card.append(el('strong', '', v), el('span', '', l));
+    summary.appendChild(card);
   });
+
+  box.appendChild(el('h3', '', 'Результаты поиска'));
+  box.appendChild(summary);
+
+  const list = el('div', 'personal-results-list');
+
+  matches.sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date)));
+
+  matches.forEach(r => {
+    const item = el('div', 'personal-result');
+    const main = el('div', 'personal-result-main');
+
+    const title = el('span', 'personal-result-title');
+    addWinnerName(title, r.winner);
+
+    const activity = r.type === 'games'
+      ? 'Игра: ' + r.game
+      : (r.category === 'like' ? 'Лайк на клип' : 'Комментарий к клипу');
+
+    main.append(title, el('span', 'personal-result-meta', formatDate(r.date) + ' · ' + activity));
+
+    const reward = el(
+      'span',
+      'personal-result-reward',
+      r.tokCoins ? formatNumber(r.tokCoins) + ' ТокКоинов' : 'Награда в таблице не указана'
+    );
+
+    item.append(main, reward);
+    list.appendChild(item);
+  });
+
   box.appendChild(list);
 }
-async function loadClips(){
-  const c=document.getElementById('clipsArchive');
-  try{clipRecords=parseClips(await fetchSheet(CLIPS_SHEET_URL));renderClipsTop3(clipRecords);fillYearSelect('clipsYearFilter',clipRecords);fillMonthSelect('clipsMonthFilter');applyArchiveFilters('clips');}
-  catch(e){console.error(e);c.replaceChildren(el('p','archive-message archive-error','Не удалось загрузить архив клипов: '+e.message));const b=el('button','archive-retry','Повторить загрузку');b.type='button';b.addEventListener('click',loadAll);c.appendChild(b);clipRecords=[];}
+
+async function loadClips() {
+  const c = document.getElementById('clipsArchive');
+
+  try {
+    clipRecords = parseClips(await fetchSheet(CLIPS_SHEET_URL));
+    renderClipsTop3(clipRecords);
+    fillYearSelect('clipsYearFilter', clipRecords);
+    fillMonthSelect('clipsMonthFilter');
+    applyArchiveFilters('clips');
+  } catch (e) {
+    console.error(e);
+    c.replaceChildren(el('p', 'archive-message archive-error', 'Не удалось загрузить архив клипов: ' + e.message));
+
+    const b = el('button', 'archive-retry', 'Повторить загрузку');
+    b.type = 'button';
+    b.addEventListener('click', loadAll);
+    c.appendChild(b);
+
+    clipRecords = [];
+  }
 }
-async function loadGames(){
-  const c=document.getElementById('gamesArchive');
-  try{gameRecords=parseGames(await fetchSheet(GAMES_SHEET_URL));renderGamesTop3(gameRecords);fillYearSelect('gamesYearFilter',gameRecords);fillMonthSelect('gamesMonthFilter');applyArchiveFilters('games');}
-  catch(e){console.error(e);c.replaceChildren(el('p','archive-message archive-error','Не удалось загрузить архив игр: '+e.message));const b=el('button','archive-retry','Повторить загрузку');b.type='button';b.addEventListener('click',loadAll);c.appendChild(b);gameRecords=[];}
+
+async function loadGames() {
+  const c = document.getElementById('gamesArchive');
+
+  try {
+    gameRecords = parseGames(await fetchSheet(GAMES_SHEET_URL));
+    renderGamesTop3(gameRecords);
+    fillYearSelect('gamesYearFilter', gameRecords);
+    fillMonthSelect('gamesMonthFilter');
+    applyArchiveFilters('games');
+  } catch (e) {
+    console.error(e);
+    c.replaceChildren(el('p', 'archive-message archive-error', 'Не удалось загрузить архив игр: ' + e.message));
+
+    const b = el('button', 'archive-retry', 'Повторить загрузку');
+    b.type = 'button';
+    b.addEventListener('click', loadAll);
+    c.appendChild(b);
+
+    gameRecords = [];
+  }
 }
-async function loadAll(){
-  document.getElementById('totalTokCoins').textContent='…';
-  await Promise.all([loadClips(),loadGames()]);
+
+async function loadAll() {
+  document.getElementById('totalTokCoins').textContent = '…';
+
+  await Promise.all([loadClips(), loadGames()]);
+
   renderAllContests();
-  updateStatistics();renderPersonalSearch();
+  updateStatistics();
+  renderPersonalSearch();
 }
-document.getElementById('winnerSearchInput').addEventListener('input',renderPersonalSearch);
-document.getElementById('gamesYearFilter').addEventListener('change',()=>applyArchiveFilters('games'));
-document.getElementById('gamesMonthFilter').addEventListener('change',()=>applyArchiveFilters('games'));
-document.getElementById('clipsYearFilter').addEventListener('change',()=>applyArchiveFilters('clips'));
-document.getElementById('clipsMonthFilter').addEventListener('change',()=>applyArchiveFilters('clips'));
-document.getElementById('clipsCategoryFilter').addEventListener('change',()=>applyArchiveFilters('clips'));
-document.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>expandArchive(b.dataset.expand,true)));
-document.querySelectorAll('[data-collapse]').forEach(b=>b.addEventListener('click',()=>expandArchive(b.dataset.collapse,false)));
+
+document.getElementById('winnerSearchInput').addEventListener('input', renderPersonalSearch);
+
+document.getElementById('gamesYearFilter').addEventListener('change', () => applyArchiveFilters('games'));
+document.getElementById('gamesMonthFilter').addEventListener('change', () => applyArchiveFilters('games'));
+
+document.getElementById('clipsYearFilter').addEventListener('change', () => applyArchiveFilters('clips'));
+document.getElementById('clipsMonthFilter').addEventListener('change', () => applyArchiveFilters('clips'));
+document.getElementById('clipsCategoryFilter').addEventListener('change', () => applyArchiveFilters('clips'));
+
+document.querySelectorAll('[data-expand]').forEach(b =>
+  b.addEventListener('click', () => expandArchive(b.dataset.expand, true))
+);
+
+document.querySelectorAll('[data-collapse]').forEach(b =>
+  b.addEventListener('click', () => expandArchive(b.dataset.collapse, false))
+);
+
 loadAll();
 </script>
 
 <script src="script.js" defer></script>
-  
+
 <footer class="site-footer">
   <div class="footer-inner">
     <a class="footer-brand" href="index.html">Будь в тренде!</a>
     <nav aria-label="Ссылки в подвале">
-      <a href="earn.html">Способы получения</a><a href="shop.html">Мерч проекта</a><a href="winners.html">Архив победителей</a><a href="faq.html">FAQ</a>
+      <a href="earn.html">Способы получения</a>
+      <a href="shop.html">Мерч проекта</a>
+      <a href="winners.html">Архив победителей</a>
+      <a href="faq.html">FAQ</a>
     </nav>
     <p>Не является официальным продуктом.</p>
   </div>
 </footer>
+
 </body>
 </html>
