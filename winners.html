@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170b2d">
+  <meta name="description" content="Архив победителей в активностях фан-проекта Аватарский KlipTok.">
+  <title>Архив победителей | ТокКоины</title>
+  <link rel="icon" type="image/png" href="images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+
+  
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Архив победителей | ТокКоины">
+  <meta property="og:description" content="Архив победителей в активностях фан-проекта Аватарский KlipTok.">
+  <meta property="og:locale" content="ru_RU">
+
+  
+</head>
+
+<body>
+<a class="skip-link" href="#mainContent">Перейти к содержимому</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Аватарский KlipTok — главная">
+    <img src="images/tokcoin.svg" alt="" class="brand-coin">
+    <span>Аватарский KlipTok</span>
+  </a>
+
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNavigation">
+    <span class="menu-toggle-lines" aria-hidden="true"></span>
+    <span class="menu-toggle-label">Меню</span>
+  </button>
+
+  <nav class="main-nav" id="siteNavigation" aria-label="Главное меню">
+    <a href="index.html">Главная</a>
+    <a href="earn.html">Способы получения</a>
+    <a href="shop.html">Мерч проекта</a>
+    <a href="winners.html" aria-current="page">Архив победителей</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+</header>
+
+<main id="mainContent">
+<section class="section" id="winners">
+
+  <div class="section-heading">
+    <span class="eyebrow">ТВОЯ УДАЧА ЗДЕСЬ</span>
+    <h1>Архив победителей</h1>
+  </div>
+
+  <div class="winner-stats" aria-live="polite">
+    <div class="winner-stat">
+      <span class="winner-stat-label">Всего ТокКоинов</span>
+      <strong class="winner-stat-value" id="totalTokCoins">—</strong>
+      <span class="winner-stat-note">Столько ТокКоинов было вручено победителям наших активностей.</span>
+    </div>
+    <div class="winner-stat">
+      <span class="winner-stat-label">Всего награждений</span>
+      <strong class="winner-stat-value" id="totalAwards">—</strong>
+      <span class="winner-stat-note">Именно столько раз мы начислили ТокКоины.</span>
+    </div>
+    <div class="winner-stat">
+      <span class="winner-stat-label">Всего уникальных победителей</span>
+      <strong class="winner-stat-value" id="uniqueWinners">—</strong>
+      <span class="winner-stat-note">Столько уникальных победителей урвали свои ТокКоины.</span>
+    </div>
+    <div class="winner-stat">
+      <span class="winner-stat-label">Всего дней с результатами</span>
+      <strong class="winner-stat-value" id="resultDays">—</strong>
+      <span class="winner-stat-note">Даты, в которые были выданы ТокКоины.</span>
+    </div>
+  </div>
+
+  <section class="winner-search-card" aria-labelledby="winnerSearchTitle">
+    <h2 id="winnerSearchTitle">Найди свои победы</h2>
+    <p>Введи цифровую ссылку на профиль — покажем все совпадения в архивах игр и клипов.</p>
+    <div class="winner-search-field">
+      <span class="winner-search-icon" aria-hidden="true">⌕</span>
+      <input id="winnerSearchInput" type="search" autocomplete="off" placeholder="Например: https://vk.ru/id123456789" aria-label="Поиск победителя по имени, VK ID или ссылке">
+    </div>
+    <div id="winnerSearchResults" class="winner-search-results" aria-live="polite"></div>
+  </section>
+
+  <div class="games-top3" id="gamesTop3">
+    <h4 class="games-top3-title">🏆 Топ-3 победителей среди игр</h4>
+  </div>
+
+  <div class="games-top3" id="clipsTop3">
+    <h4 class="games-top3-title">🎬 Топ-3 победителей по клипам</h4>
+  </div>
+
+  <section class="all-contests-section" aria-labelledby="allContestsTitle">
+    <details class="all-contests" id="allContests">
+      <summary id="allContestsTitle">
+        <span>🏅 Архив конкурсов проекта</span>
+        <span class="all-contests-hint">Открыть список</span>
+      </summary>
+      <div class="all-contests-content" id="allContestsContent"></div>
+    </details>
+  </section>
+
+  <div class="archive-wrap">
+    <section class="archive-panel" aria-labelledby="gamesArchiveTitle">
+      <h3 class="archive-panel-title" id="gamesArchiveTitle">🎮 Победители среди игр</h3>
+      <div class="winner-tools">
+        <select id="gamesYearFilter" aria-label="Фильтр по году в архиве игр">
+          <option value="">Все годы</option>
+        </select>
+        <select id="gamesMonthFilter" aria-label="Фильтр по месяцу в архиве игр">
+          <option value="">Все месяцы</option>
+        </select>
+        <button type="button" data-expand="gamesArchive">Развернуть всё</button>
+        <button type="button" data-collapse="gamesArchive">Свернуть всё</button>
+      </div>
+      <div id="gamesArchive">
+        <p class="muted archive-message">Загружаем архив игр...</p>
+      </div>
+    </section>
+
+    <section class="archive-panel" aria-labelledby="clipsArchiveTitle">
+      <h3 class="archive-panel-title" id="clipsArchiveTitle">🎬 Победители среди клипов</h3>
+      <div class="winner-tools">
+        <select id="clipsYearFilter" aria-label="Фильтр по году в архиве клипов">
+          <option value="">Все годы</option>
+        </select>
+        <select id="clipsMonthFilter" aria-label="Фильтр по месяцу в архиве клипов">
+          <option value="">Все месяцы</option>
+        </select>
+        <select id="clipsCategoryFilter" aria-label="Фильтр по категории клипов">
+          <option value="">Все категории</option>
+          <option value="like">Лайки</option>
+          <option value="comment">Комментарии</option>
+        </select>
+        <button type="button" data-expand="clipsArchive">Развернуть всё</button>
+        <button type="button" data-collapse="clipsArchive">Свернуть всё</button>
+      </div>
+      <div id="clipsArchive">
+        <p class="muted archive-message">Загружаем архив клипов...</p>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+
+<script>
+const CLIPS_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdR5W64XF83bj3Aic7qbLRAdrNKaP1gvLb3LH-d4-aW0HXNgu2AsDQagOKABYvCrjJwbW7krVjMftj/pub?gid=0&single=true&output=csv";
+const GAMES_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdR5W64XF83bj3Aic7qbLRAdrNKaP1gvLb3LH-d4-aW0HXNgu2AsDQagOKABYvCrjJwbW7krVjMftj/pub?gid=382425294&single=true&output=csv";
+const CONTESTS_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRdR5W64XF83bj3Aic7qbLRAdrNKaP1gvLb3LH-d4-aW0HXNgu2AsDQagOKABYvCrjJwbW7krVjMftj/pub?gid=362707912&single=true&output=csv";
+
+const MONTH_NAMES = [
+  "Январь","Февраль","Март","Апрель","Май","Июнь",
+  "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"
+];
+
+const FIRST_YEAR = 2024;
+const FIRST_MONTH = 4;
+
+let clipRecords = [];
+let gameRecords = [];
+
+function el(tag, className, text){
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i], next = text[i + 1];
+
+    if (char === '"' && quoted && next === '"') {
+      cell += '"';
+      i++;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === ',' && !quoted) {
+      row.push(cell.trim());
+      cell = '';
+    } else if ((char === '\n' || char === '\r') && !quoted) {
+      if (char === '\r' && next === '\n') i++;
+      row.push(cell.trim());
+      if (row.some(v => v !== '')) rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += char;
+    }
+  }
+
+  row.push(cell.trim());
+  if (row.some(v => v !== '')) rows.push(row);
+
+  return rows;
+}
+
+function normalizeHeader(value) {
+  return String(value || '')
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .toLowerCase()
+    .replace(/ё/g, 'е');
+}
+
+function parseDate(value) {
+  const text = String(value || '').trim();
+  let m = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+
+  if (m) {
+    const day = +m[1], month = +m[2] - 1, year = +m[3];
+    if (month < 0 || month > 11 || day < 1 || day > new Date(year, month + 1, 0).getDate()) return null;
+    return { day, month, year };
+  }
+
+  m = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+
+  if (m) {
+    const year = +m[1], month = +m[2] - 1, day = +m[3];
+    if (month < 0 || month > 11 || day < 1 || day > new Date(year, month + 1, 0).getDate()) return null;
+    return { day, month, year };
+  }
+
+  return null;
+}
+
+function formatDate(d) {
+  return String(d.day).padStart(2, '0') + '.' +
+         String(d.month + 1).padStart(2, '0') + '.' + d.year;
+}
+
+function dateKey(d) {
+  return d.year + '-' + String(d.month + 1).padStart(2, '0') + '-' + String(d.day).padStart(2, '0');
+}
+
+function parseTokCoins(value) {
+  const cleaned = String(value || '')
+    .replace(/\s/g, '')
+    .replace(',', '.')
+    .replace(/[^\d.-]/g, '');
+
+  const amount = Number(cleaned);
+  return Number.isFinite(amount) && amount > 0 ? amount : 0;
+}
+
+function formatNumber(value) {
+  return new Intl.NumberFormat('ru-RU').format(value);
+}
+
+function isAllowedDate(date) {
+  if (!date || date.year < FIRST_YEAR || (date.year === FIRST_YEAR && date.month < FIRST_MONTH)) return false;
+
+  const today = new Date();
+  const recordDate = new Date(date.year, date.month, date.day);
+  today.setHours(23, 59, 59, 999);
+
+  return recordDate <= today;
+}
+
+async function fetchSheet(url) {
+  const response = await fetch(url, { cache: 'no-store' });
+
+  if (!response.ok) throw new Error('Google Таблица ответила ошибкой: ' + response.status);
+
+  const csv = await response.text();
+
+  if (!csv.trim() || csv.trim().startsWith('<!DOCTYPE')) {
+    throw new Error('Вместо CSV получен пустой ответ или HTML-страница.');
+  }
+
+  const rows = parseCSV(csv);
+  if (!rows.length) throw new Error('Таблица не содержит данных.');
+
+  return rows;
+}
+
+function findColumn(headers, names) {
+  return headers.findIndex(header => names.includes(header));
+}
+
+function parseClips(rows) {
+  const h = rows[0].map(normalizeHeader);
+  const di = findColumn(h, ['дата клипа']);
+  const ci = findColumn(h, ['категория']);
+  const wi = findColumn(h, ['победитель']);
+  const ti = findColumn(h, ['токкоины', 'количество токкоинов']);
+
+  if (di < 0 || ci < 0 || wi < 0) {
+    throw new Error('В таблице клипов нужны столбцы: Дата клипа, Категория, Победитель.');
+  }
+
+  const out = [];
+
+  rows.slice(1).forEach(row => {
+    const date = parseDate(row[di]);
+    const cat = normalizeHeader(row[ci]);
+    const winner = String(row[wi] || '').trim();
+
+    if (!date || !winner || !isAllowedDate(date)) return;
+
+    let category = null;
+    if (/^лайк(и|ов)?$/.test(cat)) category = 'like';
+    if (/^коммент(арий|арии|а|ов)?$/.test(cat)) category = 'comment';
+    if (!category) return;
+
+    out.push({
+      date,
+      category,
+      winner,
+      tokCoins: ti < 0 ? 0 : parseTokCoins(row[ti]),
+      type: 'clips'
+    });
+  });
+
+  return out;
+}
+
+function parseGames(rows) {
+  const h = rows[0].map(normalizeHeader);
+  const di = findColumn(h, ['дата игры']);
+  const gi = findColumn(h, ['название игры']);
+  const wi = findColumn(h, ['победитель']);
+  const ti = findColumn(h, ['токкоины', 'количество токкоинов']);
+
+  if (di < 0 || gi < 0 || wi < 0 || ti < 0) {
+    throw new Error('В таблице игр нужны столбцы: Дата игры, Название игры, Победитель, ТокКоины.');
+  }
+
+  const out = [];
+
+  rows.slice(1).forEach(row => {
+    const date = parseDate(row[di]);
+    const game = String(row[gi] || '').trim();
+    const winner = String(row[wi] || '').trim();
+
+    if (!date || !game || !winner || !isAllowedDate(date)) return;
+
+    out.push({
+      date,
+      game,
+      winner,
+      tokCoins: parseTokCoins(row[ti]),
+      type: 'games'
+    });
+  });
+
+  return out;
+}
+
+function winnerSearchText(value) {
+  return String(value || '')
+    .toLocaleLowerCase('ru-RU')
+    .replace(/ё/g, 'е')
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/[^a-zа-яё0-9]/gi, '');
+}
+
+function winnerLink(value) {
+  const text = String(value || '').trim();
+  const match = text.match(/https?:\/\/(?:www\.)?(?:vk\.ru|vk\.com)\/[^\s,;]+/i);
+  return match ? match[0].replace(/[).]+$/, '') : null;
+}
+
+function addWinnerName(parent, value) {
+  const url = winnerLink(value);
+
+  if (url) {
+    const a = el('a', '', value);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    parent.appendChild(a);
+  } else {
+    parent.textContent = value;
+  }
+}
+
+let contestRecords = [];
+let historicalContestRecords = [];
+
+function splitWinnerEntries(value) {
+  return String(value || '')
+    .split(/[\n;]+/)
+    .map(v => v.trim())
+    .filter(Boolean);
+}
+
+function parseContests(rows) {
+  const headers = rows[0].map(normalizeHeader);
+  const column = name => headers.indexOf(normalizeHeader(name));
+  const startIndex = column('дата начала');
+  const endIndex = column('дата окончания');
+  const titleIndex = column('название');
+  const iconIndex = column('иконка');
+  const formatIndex = column('формат');
+  const rewardIndex = column('награда');
+  const winnersIndex = column('победители');
+  const descriptionIndex = column('описание');
+
+  if ([startIndex, endIndex, titleIndex, winnersIndex].some(i => i < 0)) {
+    throw new Error('В таблице конкурсов нужны столбцы: Дата начала, Дата окончания, Название и Победители.');
+  }
+
+  const contests = rows.slice(1).map(row => {
+    const startDate = parseDate(row[startIndex]);
+    const endDate = parseDate(row[endIndex]) || startDate;
+    const title = String(row[titleIndex] || '').trim();
+    if (!startDate || !title) return null;
+
+    return {
+      startDate,
+      endDate,
+      title,
+      icon: iconIndex >= 0 ? String(row[iconIndex] || '').trim() : '',
+      format: formatIndex >= 0 ? String(row[formatIndex] || '').trim() : '',
+      reward: rewardIndex >= 0 ? String(row[rewardIndex] || '').trim() : '',
+      winners: winnersIndex >= 0 ? splitWinnerEntries(row[winnersIndex]) : [],
+      description: descriptionIndex >= 0 ? String(row[descriptionIndex] || '').trim() : ''
+    };
+  }).filter(Boolean);
+
+  historicalContestRecords = contests.flatMap(contest => {
+    const recordDate = contest.endDate || contest.startDate;
+    return contest.winners.map(winner => ({
+      date: recordDate,
+      winner,
+      tokCoins: parseTokCoins(contest.reward),
+      type: 'contests',
+      game: contest.title
+    }));
+  });
+
+  return contests;
+}
+
+function allRecords() {
+  return [...gameRecords, ...clipRecords, ...historicalContestRecords];
+}
+
+function groupByDate(records) {
+  const years = new Map();
+
+  records.forEach(r => {
+    const {year, month} = r.date;
+
+    if (!years.has(year)) years.set(year, new Map());
+
+    const months = years.get(year);
+
+    if (!months.has(month)) months.set(month, new Map());
+
+    const dates = months.get(month);
+    const key = dateKey(r.date);
+
+    if (!dates.has(key)) dates.set(key, {date: r.date, records: []});
+
+    dates.get(key).records.push(r);
+  });
+
+  return years;
+}
+
+function makeWinnerList(records, showCoins) {
+  const list = el('ul', 'winner-list');
+
+  records.forEach(record => {
+    const li = el('li');
+    addWinnerName(li, record.winner);
+
+    if (showCoins && record.tokCoins) {
+      li.appendChild(document.createTextNode(' — ' + formatNumber(record.tokCoins) + ' ТокКоинов'));
+    }
+
+    list.appendChild(li);
+  });
+
+  return list;
+}
+
+/* =========================================================
+   АРХИВ
+
+   Дата раскрывает списки победителей сразу.
+   Категории клипов не требуют отдельного нажатия.
+   ========================================================= */
+
+function renderTree(container, records, type) {
+  container.replaceChildren();
+
+  if (!records.length) {
+    container.appendChild(
+      el('p', 'muted archive-message', 'По выбранным фильтрам результатов нет.')
+    );
+    return;
+  }
+
+  const years = groupByDate(records);
+
+  [...years.keys()].sort((a, b) => b - a).forEach(year => {
+    const yd = el('details', 'archive-year');
+    yd.appendChild(el('summary', '', year + ' год'));
+
+    const yc = el('div', 'archive-year-content');
+    const months = years.get(year);
+
+    [...months.keys()].sort((a, b) => b - a).forEach(month => {
+      const md = el('details', 'archive-month');
+      md.appendChild(el('summary', '', MONTH_NAMES[month]));
+
+      const mc = el('div', 'archive-month-content');
+      const dates = months.get(month);
+
+      [...dates.values()]
+        .sort((a, b) => b.date.day - a.date.day)
+        .forEach(group => {
+          const dd = el('details', 'archive-date');
+          dd.appendChild(el('summary', '', formatDate(group.date)));
+
+          const dc = el('div', 'archive-date-content');
+
+          if (type === 'clips') {
+            const categories = [
+              ['like', '❤️ Победители среди поставивших лайк'],
+              ['comment', '💬 Победители среди оставивших комментарий']
+            ];
+
+            categories.forEach(([cat, label]) => {
+              const subset = group.records.filter(r => r.category === cat);
+
+              if (!subset.length) return;
+
+              const block = el('div', 'archive-game');
+              block.appendChild(el('div', '', label));
+
+              // ИЗМЕНЕНО: теперь показываем ТокКоины у победителей клипов
+              block.appendChild(makeWinnerList(subset, true));
+
+              dc.appendChild(block);
+            });
+
+          } else {
+            const games = new Map();
+
+            group.records.forEach(r => {
+              if (!games.has(r.game)) games.set(r.game, []);
+              games.get(r.game).push(r);
+            });
+
+            [...games.keys()]
+              .sort((a, b) => a.localeCompare(b, 'ru'))
+              .forEach(name => {
+                const block = el('div', 'archive-game');
+                block.appendChild(el('div', '', name));
+                block.appendChild(makeWinnerList(games.get(name), true));
+
+                dc.appendChild(block);
+              });
+          }
+
+          dd.appendChild(dc);
+          mc.appendChild(dd);
+        });
+
+      md.appendChild(mc);
+      yc.appendChild(md);
+    });
+
+    yd.appendChild(yc);
+    container.appendChild(yd);
+  });
+}
+
+function renderGamesTop3(records) {
+  const c = document.getElementById('gamesTop3');
+  c.replaceChildren();
+  c.appendChild(el('h4', 'games-top3-title', '🏆 Топ-3 победителей среди игр'));
+
+  if (!records.length) {
+    c.appendChild(el('p', 'muted archive-message', 'Пока нет данных для рейтинга.'));
+    return;
+  }
+
+  const people = new Map();
+
+  records.forEach(r => {
+    const key = winnerSearchText(r.winner);
+    if (!people.has(key)) people.set(key, {name: r.winner, wins: 0});
+    people.get(key).wins++;
+  });
+
+  const sorted = [...people.values()].sort((a, b) =>
+    b.wins - a.wins || a.name.localeCompare(b.name, 'ru')
+  );
+
+  const shown = sorted.filter((p, i) => i < 3 || p.wins === sorted[2]?.wins);
+
+  const table = el('table', 'games-top3-table');
+  const thead = el('thead');
+  const hr = el('tr');
+
+  ['Место', 'Победитель', 'Количество побед'].forEach(x => hr.appendChild(el('th', '', x)));
+
+  thead.appendChild(hr);
+  table.appendChild(thead);
+
+  const tbody = el('tbody');
+  let place = 0, prev = null;
+
+  shown.forEach((p, i) => {
+    if (p.wins !== prev) place = i + 1;
+    prev = p.wins;
+
+    const tr = el('tr');
+    const medal = place === 1 ? '🥇' : place === 2 ? '🥈' : place === 3 ? '🥉' : String(place);
+
+    tr.append(el('td', 'games-top3-place', medal));
+
+    const name = el('td');
+    addWinnerName(name, p.name);
+
+    tr.append(name, el('td', '', formatNumber(p.wins)));
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  c.appendChild(table);
+}
+
+function renderClipsTop3(records) {
+  const c = document.getElementById('clipsTop3');
+  c.replaceChildren();
+  c.appendChild(el('h4', 'games-top3-title', '🎬 Топ-3 победителей по клипам'));
+
+  if (!records.length) {
+    c.appendChild(el('p', 'muted archive-message', 'Пока нет данных для рейтинга.'));
+    return;
+  }
+
+  const people = new Map();
+
+  records.forEach(r => {
+    const key = winnerSearchText(r.winner);
+    if (!people.has(key)) people.set(key, {name: r.winner, wins: 0});
+    people.get(key).wins++;
+  });
+
+  const sorted = [...people.values()].sort((a, b) =>
+    b.wins - a.wins || a.name.localeCompare(b.name, 'ru')
+  );
+
+  const shown = sorted.filter((p, i) => i < 3 || p.wins === sorted[2]?.wins);
+
+  const table = el('table', 'games-top3-table');
+  const thead = el('thead');
+  const hr = el('tr');
+
+  ['Место', 'Победитель', 'Побед в клипах'].forEach(x => hr.appendChild(el('th', '', x)));
+
+  thead.appendChild(hr);
+  table.appendChild(thead);
+
+  const tbody = el('tbody');
+  let place = 0, prev = null;
+
+  shown.forEach((p, i) => {
+    if (p.wins !== prev) place = i + 1;
+    prev = p.wins;
+
+    const tr = el('tr');
+    const medal = place === 1 ? '🥇' : place === 2 ? '🥈' : place === 3 ? '🥉' : String(place);
+
+    tr.append(el('td', 'games-top3-place', medal));
+
+    const name = el('td');
+    addWinnerName(name, p.name);
+
+    tr.append(name, el('td', '', formatNumber(p.wins)));
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  c.appendChild(table);
+}
+
+function renderAllContests() {
+  const root = document.getElementById('allContestsContent');
+  if (!root) return;
+
+  root.replaceChildren();
+  if (!contestRecords.length) {
+    root.appendChild(el('p', 'archive-message', 'В таблице пока нет конкурсов.'));
+    return;
+  }
+
+  const grid = el('div', 'contest-cards-grid');
+  const sortedContests = [...contestRecords].sort((a, b) => dateKey(b.endDate || b.startDate).localeCompare(dateKey(a.endDate || a.startDate)));
+
+  sortedContests.forEach(contest => {
+    const card = el('details', 'contest-card');
+    const summary = el('summary', 'contest-card-summary');
+    const icon = el('span', 'contest-card-icon', contest.icon || '🏆');
+    const info = el('span', 'contest-card-info');
+    const dates = contest.startDate && contest.endDate && dateKey(contest.startDate) !== dateKey(contest.endDate)
+      ? formatDate(contest.startDate) + ' — ' + formatDate(contest.endDate)
+      : formatDate(contest.startDate || contest.endDate);
+
+    info.appendChild(el('span', 'contest-card-kicker', 'АРХИВ КОНКУРСОВ'));
+    info.appendChild(el('strong', '', contest.title));
+    info.appendChild(el('small', '', dates));
+    const arrow = el('span', 'contest-card-arrow', '＋');
+    summary.append(icon, info, arrow);
+    card.appendChild(summary);
+
+    const content = el('div', 'contest-card-content');
+    content.appendChild(el('div', 'contest-card-divider'));
+    content.appendChild(el('p', 'contest-card-description', contest.description || 'Результаты завершённого конкурса и список участников, получивших награду.'));
+
+    const fields = el('div', 'contest-card-fields');
+    const field = (label, value) => {
+      const box = el('div', 'contest-card-field');
+      box.append(el('span', '', label), el('strong', '', value || '—'));
+      return box;
+    };
+    fields.append(field('Даты проведения', dates), field('Формат конкурса', contest.format));
+    fields.append(field('Количество победителей', String(contest.winners.length)), field('Награда', contest.reward));
+    content.appendChild(fields);
+    content.appendChild(el('div', 'contest-card-template-note', 'Победители:'));
+
+    const list = el('ul', 'winner-list');
+    contest.winners.forEach(value => {
+      const li = el('li');
+      const url = winnerLink(value);
+      if (url) {
+        const a = el('a', '', value);
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        li.appendChild(a);
+      } else {
+        li.textContent = value;
+      }
+      list.appendChild(li);
+    });
+    content.appendChild(list);
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+  root.appendChild(grid);
+}
+
+
+async function loadContests() {
+  const root = document.getElementById('allContestsContent');
+  try {
+    contestRecords = parseContests(await fetchSheet(CONTESTS_SHEET_URL));
+    renderAllContests();
+  } catch (e) {
+    console.error(e);
+    contestRecords = [];
+    historicalContestRecords = [];
+    if (!root) return;
+    root.replaceChildren(el('p', 'archive-message archive-error', 'Не удалось загрузить архив конкурсов: ' + e.message));
+    const button = el('button', 'archive-retry', 'Повторить загрузку');
+    button.type = 'button';
+    button.addEventListener('click', loadAll);
+    root.appendChild(button);
+  }
+}
+
+function updateStatistics() {
+  const records = allRecords();
+  const coins = records.reduce((s, r) => s + (r.tokCoins || 0), 0);
+  const unique = new Set(records.map(r => winnerSearchText(r.winner))).size;
+  const days = new Set(records.map(r => dateKey(r.date))).size;
+
+  document.getElementById('totalTokCoins').textContent = formatNumber(coins);
+  document.getElementById('totalAwards').textContent = formatNumber(records.length);
+  document.getElementById('uniqueWinners').textContent = formatNumber(unique);
+  document.getElementById('resultDays').textContent = formatNumber(days);
+}
+
+function fillYearSelect(id, records) {
+  const select = document.getElementById(id);
+  const old = select.value;
+
+  select.replaceChildren(new Option('Все годы', ''));
+
+  [...new Set(records.map(r => r.date.year))]
+    .sort((a, b) => b - a)
+    .forEach(y => {
+      select.add(new Option(y + ' год', String(y)));
+    });
+
+  select.value = old;
+}
+
+function fillMonthSelect(id) {
+  const select = document.getElementById(id);
+  const old = select.value;
+
+  select.replaceChildren(new Option('Все месяцы', ''));
+
+  MONTH_NAMES.forEach((name, index) => select.add(new Option(name, String(index))));
+
+  select.value = old;
+}
+
+function applyArchiveFilters(type) {
+  const isGames = type === 'games';
+  const records = isGames ? gameRecords : clipRecords;
+
+  const year = document.getElementById(isGames ? 'gamesYearFilter' : 'clipsYearFilter').value;
+  const month = document.getElementById(isGames ? 'gamesMonthFilter' : 'clipsMonthFilter').value;
+  const category = isGames ? '' : document.getElementById('clipsCategoryFilter').value;
+
+  const filtered = records.filter(r =>
+    (!year || String(r.date.year) === year) &&
+    (!month || String(r.date.month) === month) &&
+    (!category || r.category === category)
+  );
+
+  renderTree(document.getElementById(isGames ? 'gamesArchive' : 'clipsArchive'), filtered, type);
+}
+
+function expandArchive(id, open) {
+  const root = document.getElementById(id);
+  root.querySelectorAll('details').forEach(d => d.open = open);
+}
+
+function renderPersonalSearch() {
+  const input = document.getElementById('winnerSearchInput');
+  const box = document.getElementById('winnerSearchResults');
+
+  const raw = input.value.trim();
+  box.replaceChildren();
+
+  if (!raw) return;
+
+  const query = winnerSearchText(raw);
+
+  if (query.length < 2) {
+    box.appendChild(el('p', 'archive-message', 'Введи хотя бы два символа для поиска.'));
+    return;
+  }
+
+  const matches = allRecords().filter(r => winnerSearchText(r.winner).includes(query));
+
+  if (!matches.length) {
+    box.appendChild(el('p', 'archive-message', 'Совпадений не найдено. Проверь написание имени, VK ID или ссылки.'));
+    return;
+  }
+
+  const coins = matches.reduce((s, r) => s + (r.tokCoins || 0), 0);
+  const summary = el('div', 'personal-summary');
+
+  [
+    [formatNumber(matches.length), 'Награждений'],
+    [formatNumber(coins), 'ТокКоинов по архиву'],
+    [formatNumber(new Set(matches.map(r => dateKey(r.date))).size), 'Дней с наградами']
+  ].forEach(([v, l]) => {
+    const card = el('div', 'personal-stat');
+    card.append(el('strong', '', v), el('span', '', l));
+    summary.appendChild(card);
+  });
+
+  box.appendChild(el('h3', '', 'Результаты поиска'));
+  box.appendChild(summary);
+
+  const list = el('div', 'personal-results-list');
+
+  matches.sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date)));
+
+  matches.forEach(r => {
+    const item = el('div', 'personal-result');
+    const main = el('div', 'personal-result-main');
+
+    const title = el('span', 'personal-result-title');
+    addWinnerName(title, r.winner);
+
+    const activity = r.type === 'games'
+      ? 'Игра: ' + r.game
+      : (r.type === 'contests' ? 'Конкурс: ' + r.game : (r.category === 'like' ? 'Лайк на клип' : 'Комментарий к клипу'));
+
+    main.append(title, el('span', 'personal-result-meta', formatDate(r.date) + ' · ' + activity));
+
+    const reward = el(
+      'span',
+      'personal-result-reward',
+      r.tokCoins ? formatNumber(r.tokCoins) + ' ТокКоинов' : 'Награда в таблице не указана'
+    );
+
+    item.append(main, reward);
+    list.appendChild(item);
+  });
+
+  box.appendChild(list);
+}
+
+async function loadClips() {
+  const c = document.getElementById('clipsArchive');
+
+  try {
+    clipRecords = parseClips(await fetchSheet(CLIPS_SHEET_URL));
+    renderClipsTop3(clipRecords);
+    fillYearSelect('clipsYearFilter', clipRecords);
+    fillMonthSelect('clipsMonthFilter');
+    applyArchiveFilters('clips');
+  } catch (e) {
+    console.error(e);
+    c.replaceChildren(el('p', 'archive-message archive-error', 'Не удалось загрузить архив клипов: ' + e.message));
+
+    const b = el('button', 'archive-retry', 'Повторить загрузку');
+    b.type = 'button';
+    b.addEventListener('click', loadAll);
+    c.appendChild(b);
+
+    clipRecords = [];
+  }
+}
+
+async function loadGames() {
+  const c = document.getElementById('gamesArchive');
+
+  try {
+    gameRecords = parseGames(await fetchSheet(GAMES_SHEET_URL));
+    renderGamesTop3(gameRecords);
+    fillYearSelect('gamesYearFilter', gameRecords);
+    fillMonthSelect('gamesMonthFilter');
+    applyArchiveFilters('games');
+  } catch (e) {
+    console.error(e);
+    c.replaceChildren(el('p', 'archive-message archive-error', 'Не удалось загрузить архив игр: ' + e.message));
+
+    const b = el('button', 'archive-retry', 'Повторить загрузку');
+    b.type = 'button';
+    b.addEventListener('click', loadAll);
+    c.appendChild(b);
+
+    gameRecords = [];
+  }
+}
+
+async function loadAll() {
+  document.getElementById('totalTokCoins').textContent = '…';
+
+  await Promise.all([loadClips(), loadGames(), loadContests()]);
+
+  renderAllContests();
+  updateStatistics();
+  renderPersonalSearch();
+}
+
+document.getElementById('winnerSearchInput').addEventListener('input', renderPersonalSearch);
+
+document.getElementById('gamesYearFilter').addEventListener('change', () => applyArchiveFilters('games'));
+document.getElementById('gamesMonthFilter').addEventListener('change', () => applyArchiveFilters('games'));
+
+document.getElementById('clipsYearFilter').addEventListener('change', () => applyArchiveFilters('clips'));
+document.getElementById('clipsMonthFilter').addEventListener('change', () => applyArchiveFilters('clips'));
+document.getElementById('clipsCategoryFilter').addEventListener('change', () => applyArchiveFilters('clips'));
+
+document.querySelectorAll('[data-expand]').forEach(b =>
+  b.addEventListener('click', () => expandArchive(b.dataset.expand, true))
+);
+
+document.querySelectorAll('[data-collapse]').forEach(b =>
+  b.addEventListener('click', () => expandArchive(b.dataset.collapse, false))
+);
+
+loadAll();
+</script>
+
+<script src="script.js" defer></script>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="index.html">Будь в тренде!</a>
+    <nav aria-label="Ссылки в подвале">
+      <a href="earn.html">Способы получения</a>
+      <a href="shop.html">Мерч проекта</a>
+      <a href="winners.html">Архив победителей</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <p>Не является официальным продуктом.</p>
+  </div>
+</footer>
+
+</body>
+</html>
