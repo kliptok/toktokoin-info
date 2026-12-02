@@ -1,5 +1,52 @@
 (() => {
 
+  // ===== ПАСХАЛКА ЛОГОТИПА =====
+  // Обычный клик по логотипу всегда ведёт на главную. Секрет активируется
+  // пятью Shift+кликами в течение 15 секунд.
+  const brand = document.querySelector('.brand');
+  if (brand) {
+    brand.title = 'На главную · секрет: Shift + 5 кликов';
+    brand.addEventListener('click', event => {
+      if (!event.shiftKey) return;
+      event.preventDefault();
+      const countKey = 'kliptok_easter_egg';
+      const timeKey = 'kliptok_easter_time';
+      const now = Date.now();
+      const last = Number(sessionStorage.getItem(timeKey) || 0);
+      let count = Number(sessionStorage.getItem(countKey) || 0);
+      if (now - last > 15000) count = 0;
+      count += 1;
+      sessionStorage.setItem(countKey, String(count));
+      sessionStorage.setItem(timeKey, String(now));
+      if (count >= 5) {
+        sessionStorage.removeItem(countKey);
+        sessionStorage.removeItem(timeKey);
+        showKlipTokSecret();
+      }
+    });
+  }
+
+  function showKlipTokSecret() {
+    if (document.querySelector('.anton-secret-overlay')) return;
+    const overlay = document.createElement('div');
+    overlay.className = 'anton-secret-overlay';
+    overlay.innerHTML = `
+      <div class="anton-secret-box" role="dialog" aria-modal="true" aria-labelledby="antonSecretTitle">
+        <div class="anton-secret-icon" aria-hidden="true">🐈‍⬛</div>
+        <div class="anton-secret-title" id="antonSecretTitle">Секретное послание!</div>
+        <p>Мяу! Ты нашёл мою тайну! 💜<br><br>Не каждый знает, что на сайте KlipTok спрятаны секреты. Но теперь ты один из посвящённых!</p>
+        <div class="anton-secret-sign">Твой котик Антон ✨</div>
+        <button class="anton-secret-close" type="button">Забрать секрет себе</button>
+      </div>`;
+    document.body.append(overlay);
+    const close = () => overlay.remove();
+    overlay.querySelector('.anton-secret-close').addEventListener('click', close);
+    overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+    document.addEventListener('keydown', function onEscape(event) {
+      if (event.key === 'Escape') { close(); document.removeEventListener('keydown', onEscape); }
+    });
+    overlay.querySelector('.anton-secret-close').focus();
+  }
   // ===== НАВИГАЦИЯ =====
 
   const menuButton = document.querySelector('.menu-toggle');
