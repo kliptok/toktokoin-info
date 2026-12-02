@@ -1,5 +1,52 @@
 (() => {
 
+  // ===== ПАСХАЛКА ЛОГОТИПА =====
+  // Обычный клик по логотипу всегда ведёт на главную. Секрет активируется
+  // пятью Shift+кликами в течение 15 секунд.
+  const brand = document.querySelector('.brand');
+  if (brand) {
+    brand.title = 'На главную · секрет: Shift + 5 кликов';
+    brand.addEventListener('click', event => {
+      if (!event.shiftKey) return;
+      event.preventDefault();
+      const countKey = 'kliptok_easter_egg';
+      const timeKey = 'kliptok_easter_time';
+      const now = Date.now();
+      const last = Number(sessionStorage.getItem(timeKey) || 0);
+      let count = Number(sessionStorage.getItem(countKey) || 0);
+      if (now - last > 15000) count = 0;
+      count += 1;
+      sessionStorage.setItem(countKey, String(count));
+      sessionStorage.setItem(timeKey, String(now));
+      if (count >= 5) {
+        sessionStorage.removeItem(countKey);
+        sessionStorage.removeItem(timeKey);
+        showKlipTokSecret();
+      }
+    });
+  }
+
+  function showKlipTokSecret() {
+    if (document.querySelector('.anton-secret-overlay')) return;
+    const overlay = document.createElement('div');
+    overlay.className = 'anton-secret-overlay';
+    overlay.innerHTML = `
+      <div class="anton-secret-box" role="dialog" aria-modal="true" aria-labelledby="antonSecretTitle">
+        <div class="anton-secret-icon" aria-hidden="true">🐈‍⬛</div>
+        <div class="anton-secret-title" id="antonSecretTitle">Секретное послание!</div>
+        <p>Мяу! Ты нашёл мою тайну! 💜<br><br>Не каждый знает, что на сайте KlipTok спрятаны секреты. Но теперь ты один из посвящённых!</p>
+        <div class="anton-secret-sign">Твой котик Антон ✨</div>
+        <button class="anton-secret-close" type="button">Забрать секрет себе</button>
+      </div>`;
+    document.body.append(overlay);
+    const close = () => overlay.remove();
+    overlay.querySelector('.anton-secret-close').addEventListener('click', close);
+    overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+    document.addEventListener('keydown', function onEscape(event) {
+      if (event.key === 'Escape') { close(); document.removeEventListener('keydown', onEscape); }
+    });
+    overlay.querySelector('.anton-secret-close').focus();
+  }
   // ===== НАВИГАЦИЯ =====
 
   const menuButton = document.querySelector('.menu-toggle');
@@ -290,6 +337,15 @@
       addFallbackVisual(photo, product);
     }
 
+    if (product.isNew) {
+      const badge = document.createElement('span');
+
+      badge.className = 'product-badge';
+      badge.textContent = 'Новинка';
+
+      photo.append(badge);
+    }
+
     return photo;
   }
 
@@ -325,7 +381,7 @@
 
     const coin = document.createElement('img');
 
-    coin.src = 'images/tokcoin.svg';
+    coin.src = 'images/tokcoin.webp';
     coin.alt = '';
     coin.setAttribute('aria-hidden', 'true');
 
@@ -367,119 +423,6 @@
 
     return details;
   }
-
-  // ===== МОДАЛЬНОЕ ОКНО ТОВАРА =====
-
-  const categoryNames = {
-    clothes: 'Одежда',
-    furniture: 'Мебель',
-    axel: 'Коллекция «Аксель»',
-    'star-shine': 'Коллекция «Star Shine»',
-    'loser-core': 'Коллекция «Loser Core»',
-    'no-parties': 'Коллекция «No parties»',
-    kliptok: 'Коллекция «Клипток»',
-    luvandi: 'Коллекция «Luvandi»',
-    unique: 'Прочее'
-  };
-
-  function describeProduct(product) {
-    const collection = categoryNames[product.category] || 'Каталог мерча';
-    let kind = 'Предмет каталога';
-    if (product.category === 'clothes') kind = 'Элемент одежды';
-    if (product.category === 'furniture') kind = 'Элемент мебели';
-    if (product.items && product.items.length) {
-      return `${collection}. Это подборка предметов одной коллекции. В составе — ${product.items.length} позиций. Полный перечень можно посмотреть ниже.`;
-    }
-    if (product.displayPrice) {
-      return `${kind} из ассортимента «Аватарский KlipTok». Получить его можно за участие в активностях проекта. Конкретные условия и доступность зависят от действующих активностей и объявлений сообщества.`;
-    }
-    return `${kind} из коллекции «Аватарский KlipTok». В каталоге указана стоимость в ТокКоинах. Чтобы обменять накопления на предмет, воспользуйся Магазинчиком проекта.`;
-  }
-
-  let activeModal = null;
-  let previousFocus = null;
-
-  function closeProductModal() {
-    if (!activeModal) return;
-    activeModal.remove();
-    activeModal = null;
-    document.body.classList.remove('modal-open');
-    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
-  }
-
-  function openProductModal(product, trigger) {
-    closeProductModal();
-    previousFocus = trigger;
-
-    const overlay = document.createElement('div');
-    overlay.className = 'product-modal-overlay';
-    overlay.addEventListener('click', event => {
-      if (event.target === overlay) closeProductModal();
-    });
-
-    const dialog = document.createElement('section');
-    dialog.className = 'product-modal';
-    dialog.setAttribute('role', 'dialog');
-    dialog.setAttribute('aria-modal', 'true');
-    dialog.setAttribute('aria-labelledby', 'productModalTitle');
-
-    const closeButton = document.createElement('button');
-    closeButton.className = 'product-modal-close';
-    closeButton.type = 'button';
-    closeButton.setAttribute('aria-label', 'Закрыть окно');
-    closeButton.textContent = '×';
-    closeButton.addEventListener('click', closeProductModal);
-
-    const visual = makeProductVisual(product);
-    visual.classList.add('product-modal-visual');
-
-    const info = document.createElement('div');
-    info.className = 'product-modal-info';
-
-    const collection = document.createElement('span');
-    collection.className = 'product-modal-category';
-    collection.textContent = categoryNames[product.category] || 'Мерч проекта';
-
-    const title = document.createElement('h2');
-    title.id = 'productModalTitle';
-    title.textContent = product.name;
-
-    const description = document.createElement('p');
-    description.className = 'product-modal-description';
-    description.textContent = product.description || describeProduct(product);
-
-    const priceLabel = document.createElement('div');
-    priceLabel.className = 'product-modal-price';
-    priceLabel.append(makeProductPrice(product));
-
-    info.append(collection, title, description, priceLabel);
-
-    if (product.items && product.items.length) {
-      const itemsHeading = document.createElement('h3');
-      itemsHeading.className = 'product-modal-items-heading';
-      itemsHeading.textContent = 'Что входит в коллекцию';
-
-      const list = document.createElement('ul');
-      list.className = 'product-modal-items';
-      product.items.forEach(item => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        list.append(li);
-      });
-      info.append(itemsHeading, list);
-    }
-
-    dialog.append(closeButton, visual, info);
-    overlay.append(dialog);
-    document.body.append(overlay);
-    document.body.classList.add('modal-open');
-    activeModal = overlay;
-    closeButton.focus();
-  }
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && activeModal) closeProductModal();
-  });
 
   // ===== ОТОБРАЖЕНИЕ КАТАЛОГА =====
 
@@ -530,18 +473,23 @@
     const fragment = document.createDocumentFragment();
 
     list.forEach(product => {
-      const card = document.createElement('button');
-      card.type = 'button';
+      const card = document.createElement('article');
+
       card.className = 'product-card';
-      card.setAttribute('aria-label', `Подробнее о товаре: ${product.name}`);
+
       card.append(makeProductVisual(product));
 
-      const title = document.createElement('span');
-      title.className = 'product-card-title';
+      const title = document.createElement('h3');
       title.textContent = product.name;
-      card.append(title);
 
-      card.addEventListener('click', () => openProductModal(product, card));
+      card.append(title, makeProductPrice(product));
+
+      const details = makeProductDetails(product);
+
+      if (details) {
+        card.append(details);
+      }
+
       fragment.append(card);
     });
 
