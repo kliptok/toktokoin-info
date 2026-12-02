@@ -1,5 +1,52 @@
 (() => {
 
+  // ===== ПАСХАЛКА ЛОГОТИПА =====
+  // Обычный клик по логотипу всегда ведёт на главную. Секрет активируется
+  // пятью Shift+кликами в течение 15 секунд.
+  const brand = document.querySelector('.brand');
+  if (brand) {
+    brand.title = 'На главную · секрет: Shift + 5 кликов';
+    brand.addEventListener('click', event => {
+      if (!event.shiftKey) return;
+      event.preventDefault();
+      const countKey = 'kliptok_easter_egg';
+      const timeKey = 'kliptok_easter_time';
+      const now = Date.now();
+      const last = Number(sessionStorage.getItem(timeKey) || 0);
+      let count = Number(sessionStorage.getItem(countKey) || 0);
+      if (now - last > 15000) count = 0;
+      count += 1;
+      sessionStorage.setItem(countKey, String(count));
+      sessionStorage.setItem(timeKey, String(now));
+      if (count >= 5) {
+        sessionStorage.removeItem(countKey);
+        sessionStorage.removeItem(timeKey);
+        showKlipTokSecret();
+      }
+    });
+  }
+
+  function showKlipTokSecret() {
+    if (document.querySelector('.anton-secret-overlay')) return;
+    const overlay = document.createElement('div');
+    overlay.className = 'anton-secret-overlay';
+    overlay.innerHTML = `
+      <div class="anton-secret-box" role="dialog" aria-modal="true" aria-labelledby="antonSecretTitle">
+        <div class="anton-secret-icon" aria-hidden="true">🐈‍⬛</div>
+        <div class="anton-secret-title" id="antonSecretTitle">Секретное послание!</div>
+        <p>Мяу! Ты нашёл мою тайну! 💜<br><br>Не каждый знает, что на сайте KlipTok спрятаны секреты. Но теперь ты один из посвящённых!</p>
+        <div class="anton-secret-sign">Твой котик Антон ✨</div>
+        <button class="anton-secret-close" type="button">Забрать секрет себе</button>
+      </div>`;
+    document.body.append(overlay);
+    const close = () => overlay.remove();
+    overlay.querySelector('.anton-secret-close').addEventListener('click', close);
+    overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+    document.addEventListener('keydown', function onEscape(event) {
+      if (event.key === 'Escape') { close(); document.removeEventListener('keydown', onEscape); }
+    });
+    overlay.querySelector('.anton-secret-close').focus();
+  }
   // ===== НАВИГАЦИЯ =====
 
   const menuButton = document.querySelector('.menu-toggle');
@@ -352,90 +399,30 @@
     return price;
   }
 
-  // ===== ОПИСАНИЯ И МОДАЛЬНОЕ ОКНО =====
+  // ===== РАСКРЫВАЮЩИЙСЯ СПИСОК ИНТЕРЬЕРА =====
 
-  function getProductDescription(product) {
-    if (product.description) return product.description;
-    const collectionNames = {
-      'no-parties': 'No Parties',
-      kliptok: 'Клипток',
-      'star-shine': 'Star Shine',
-      luvandi: 'Luvandi',
-      'loser-core': 'Loser Core',
-      axel: 'Аксель',
-      furniture: 'элементов мебели',
-      clothes: 'элементов одежды',
-      unique: 'прочих предметов'
-    };
-    const collection = collectionNames[product.category] || 'каталога';
-    if (product.items?.length) {
-      return `Интерьерная коллекция «${product.name.replace(/^Интерьер «|»$/g, '')}». В состав входят ${product.items.length} предметов. Полный список можно посмотреть ниже.`;
-    }
-    return `${product.name} — элемент коллекции ${collection} проекта «Аватарский KlipTok». Этот предмет можно получить за ТокКоины или в рамках активностей проекта, если для него не указана отдельная стоимость.`;
+  function makeProductDetails(product) {
+    if (!product.items || !product.items.length) return null;
+
+    const details = document.createElement('details');
+    details.className = 'product-details';
+
+    const summary = document.createElement('summary');
+    summary.textContent = 'Посмотреть предметы';
+
+    const list = document.createElement('ul');
+    list.className = 'product-details-list';
+
+    product.items.forEach(item => {
+      const listItem = document.createElement('li');
+      listItem.textContent = item;
+      list.append(listItem);
+    });
+
+    details.append(summary, list);
+
+    return details;
   }
-
-  const modal = document.createElement('div');
-  modal.className = 'product-modal';
-  modal.hidden = true;
-  modal.innerHTML = `
-    <div class="product-modal-backdrop" data-modal-close></div>
-    <section class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
-      <button class="product-modal-close" type="button" aria-label="Закрыть окно" data-modal-close>×</button>
-      <div class="product-modal-content">
-        <div class="product-modal-visual"></div>
-        <div class="product-modal-info">
-          <span class="product-modal-kicker">КАТАЛОГ МЕРЧА</span>
-          <h2 id="productModalTitle"></h2>
-          <div class="product-modal-price"></div>
-          <p class="product-modal-description"></p>
-          <div class="product-modal-items"></div>
-        </div>
-      </div>
-    </section>`;
-  document.body.append(modal);
-
-  let lastFocusedCard = null;
-
-  function openProductModal(product, trigger) {
-    lastFocusedCard = trigger;
-    const visual = modal.querySelector('.product-modal-visual');
-    visual.replaceChildren(makeProductVisual(product));
-    modal.querySelector('#productModalTitle').textContent = product.name;
-    modal.querySelector('.product-modal-price').replaceChildren(makeProductPrice(product));
-    modal.querySelector('.product-modal-description').textContent = getProductDescription(product);
-
-    const itemsWrap = modal.querySelector('.product-modal-items');
-    itemsWrap.replaceChildren();
-    if (product.items?.length) {
-      const heading = document.createElement('h3');
-      heading.textContent = 'Что входит в коллекцию';
-      const list = document.createElement('ul');
-      product.items.forEach(name => {
-        const item = document.createElement('li');
-        item.textContent = name;
-        list.append(item);
-      });
-      itemsWrap.append(heading, list);
-    }
-
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    modal.querySelector('.product-modal-close').focus();
-  }
-
-  function closeProductModal() {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-    lastFocusedCard?.focus();
-  }
-
-  modal.addEventListener('click', event => {
-    if (event.target.closest('[data-modal-close]')) closeProductModal();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeProductModal();
-  });
 
   // ===== ОТОБРАЖЕНИЕ КАТАЛОГА =====
 
@@ -447,44 +434,71 @@
       .filter(product => {
         const searchableText = [
           product.name,
-          ...(product.items || []),
-          getProductDescription(product)
+          ...(product.items || [])
         ].join(' ').toLocaleLowerCase('ru');
 
-        return searchableText.includes(term) &&
-          (activeCategory === 'all' || product.category === activeCategory);
+        const matchesSearch = searchableText.includes(term);
+
+        const matchesCategory =
+          activeCategory === 'all' ||
+          product.category === activeCategory;
+
+        return matchesSearch && matchesCategory;
       });
 
+    // ===== СОРТИРОВКА =====
+
     if (sort.value === 'asc') {
-      list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || a.order - b.order);
+      list.sort((a, b) => {
+        if (a.price == null && b.price == null) return a.order - b.order;
+        if (a.price == null) return 1;
+        if (b.price == null) return -1;
+
+        return a.price - b.price || a.order - b.order;
+      });
     } else if (sort.value === 'desc') {
-      list.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity) || a.order - b.order);
+      list.sort((a, b) => {
+        if (a.price == null && b.price == null) return a.order - b.order;
+        if (a.price == null) return 1;
+        if (b.price == null) return -1;
+
+        return b.price - a.price || a.order - b.order;
+      });
     } else if (sort.value === 'name') {
       list.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
     }
 
     grid.replaceChildren();
+
     const fragment = document.createDocumentFragment();
 
     list.forEach(product => {
-      const card = document.createElement('button');
-      card.type = 'button';
+      const card = document.createElement('article');
+
       card.className = 'product-card';
-      card.setAttribute('aria-label', `Подробнее о товаре: ${product.name}`);
+
       card.append(makeProductVisual(product));
 
-      const title = document.createElement('span');
-      title.className = 'product-card-title';
+      const title = document.createElement('h3');
       title.textContent = product.name;
-      card.append(title);
 
-      card.addEventListener('click', () => openProductModal(product, card));
+      card.append(title, makeProductPrice(product));
+
+      const details = makeProductDetails(product);
+
+      if (details) {
+        card.append(details);
+      }
+
       fragment.append(card);
     });
 
     grid.append(fragment);
+
     empty.hidden = list.length !== 0;
-    resultCount.textContent = `Найдено товаров: ${list.length} из ${products.length}`;
+
+    resultCount.textContent =
+      `Найдено товаров: ${list.length} из ${products.length}`;
   }
 
   search.addEventListener('input', renderProducts);
