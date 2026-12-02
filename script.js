@@ -334,7 +334,7 @@
 
     const coin = document.createElement('img');
 
-    coin.src = 'images/tokcoin.svg';
+    coin.src = 'images/tokcoin.webp';
     coin.alt = '';
     coin.setAttribute('aria-hidden', 'true');
 
@@ -378,6 +378,98 @@
   }
 
   // ===== ОТОБРАЖЕНИЕ КАТАЛОГА =====
+
+  // ===== ОПИСАНИЯ И ПОДРОБНОЕ ОКНО ТОВАРА =====
+  const productDescriptions = {
+    'Картина «GLAM»': 'Яркий декоративный акцент для интерьера игрового дома. Картина из коллекции мерча Аватарского KlipTok.',
+    'Кресло «Каблук Любы»': 'Необычный предмет мебели с запоминающимся силуэтом. Подойдёт тем, кто любит выделяющиеся детали интерьера.',
+    'Тапочки «BWA»': 'Игровой аксессуар из мерча проекта — небольшая деталь образа с характером.',
+    'Эффект «Alter Axel»': 'Особый игровой эффект, который можно получить за участие в активностях Аватарского KlipTok.',
+    'Фотодоска «Клипток»': 'Декоративная фотодоска с тематикой Клиптока — для оформления игрового пространства.',
+    'Кеды «Star Shine»': 'Элемент обуви из коллекции Star Shine. Дополнит игровой образ в стиле коллекции.',
+    'Очки «Star Shine»': 'Аксессуар из коллекции Star Shine для создания выразительного игрового образа.',
+    'Лонгслив «Star Shine»': 'Предмет одежды из коллекции Star Shine. Сочетает фирменную тематику коллекции и повседневный стиль.',
+    'Шапка бини «Star Shine»': 'Аксессуар из коллекции Star Shine, который завершает образ и поддерживает стиль коллекции.',
+    'Серьга «Star Shine»': 'Небольшой аксессуар из коллекции Star Shine для дополнительного акцента в образе.',
+    'Штаны «Star Shine»': 'Элемент одежды из коллекции Star Shine. Можно использовать как основу тематического образа.',
+    'Наушники «Аксель»': 'Аксессуар из коллекции Аксель — заметная деталь для игрового персонажа.',
+    'Шапка «Аксель»': 'Головной убор из коллекции Аксель, выполненный в фирменной тематике коллекции.',
+    'Светлая накидка «Аксель»': 'Элемент одежды из коллекции Аксель. Светлый вариант для создания собственного сочетания.',
+    'Тёмная накидка «Аксель»': 'Элемент одежды из коллекции Аксель. Тёмный вариант для более контрастного образа.',
+    'Лонгслив «Крысиная любовь»': 'Тематический предмет одежды с оригинальным названием — для тех, кто собирает необычные игровые вещи.',
+    'Сумка доставщика «Onion»': 'Аксессуар в тематике доставки, который можно добавить к игровому образу.',
+    'Клипбокс': 'Фирменный Клипбокс проекта. На отдельной странице можно ознакомиться с его механикой.'
+  };
+  const categoryNames = {
+    'no-parties':'Коллекция «No Parties»', kliptok:'Коллекция «Клипток»',
+    'star-shine':'Коллекция «Star Shine»', luvandi:'Коллекция «Luvandi»',
+    'loser-core':'Коллекция «Loser Core»', axel:'Коллекция «Аксель»',
+    furniture:'Элементы мебели', clothes:'Элементы одежды', unique:'Прочее'
+  };
+  function getProductDescription(product) {
+    if (productDescriptions[product.name]) return productDescriptions[product.name];
+    if (product.items && product.items.length) return `Подборка предметов интерьера из ${categoryNames[product.category] || 'мерча проекта'}. Внутри — ${product.items.length} элементов. Полный список можно посмотреть ниже.`;
+    const descriptions = {
+      'no-parties':`«${product.name}» — предмет из коллекции No Parties. Его можно использовать как часть тематического игрового образа.`,
+      kliptok:`«${product.name}» — фирменный предмет коллекции Клипток, созданной в тематике проекта Аватарский KlipTok.`,
+      'star-shine':`«${product.name}» — предмет из коллекции Star Shine. Подойдёт для создания образа в едином стиле коллекции.`,
+      luvandi:`«${product.name}» — тематическое дополнение из коллекции Luvandi для игрового персонажа или интерьера.`,
+      'loser-core':`«${product.name}» — предмет из коллекции Loser Core с узнаваемым названием и настроением коллекции.`,
+      axel:`«${product.name}» — часть тематического ассортимента коллекции Аксель.`,
+      furniture:`«${product.name}» — игровой предмет мебели для оформления пространства персонажа.`,
+      clothes:`«${product.name}» — игровой предмет одежды или аксессуар для оформления персонажа.`,
+      unique:`«${product.name}» — особенный элемент ассортимента, который дополняет коллекцию мерча проекта.`
+    };
+    return descriptions[product.category] || `«${product.name}» — элемент виртуального мерча проекта Аватарский KlipTok.`;
+  }
+
+  const productDialog = document.createElement('dialog');
+  productDialog.className = 'product-modal';
+  productDialog.setAttribute('aria-labelledby', 'productModalTitle');
+  productDialog.innerHTML = `
+    <div class="product-modal-shell">
+      <button class="product-modal-close" type="button" aria-label="Закрыть окно">×</button>
+      <div class="product-modal-content">
+        <div class="product-modal-visual"></div>
+        <div class="product-modal-info">
+          <span class="product-modal-eyebrow">МЕРЧ АВАТАРСКИЙ KLIPTOK</span>
+          <h2 id="productModalTitle"></h2>
+          <p class="product-modal-description"></p>
+          <div class="product-modal-meta"></div>
+          <div class="product-modal-collection"></div>
+          <div class="product-modal-items" hidden></div>
+          <a class="product-modal-action" href="https://vk.ru/app7012806_-197208593" target="_blank" rel="noopener noreferrer">Перейти в Магазинчик <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>`;
+  document.body.append(productDialog);
+  productDialog.querySelector('.product-modal-close').addEventListener('click', () => productDialog.close());
+  productDialog.addEventListener('click', event => { if (event.target === productDialog) productDialog.close(); });
+
+  function openProductModal(product) {
+    const visual=productDialog.querySelector('.product-modal-visual');
+    const title=productDialog.querySelector('#productModalTitle');
+    const description=productDialog.querySelector('.product-modal-description');
+    const meta=productDialog.querySelector('.product-modal-meta');
+    const collection=productDialog.querySelector('.product-modal-collection');
+    const itemsBox=productDialog.querySelector('.product-modal-items');
+    const action=productDialog.querySelector('.product-modal-action');
+    visual.replaceChildren(makeProductVisual(product));
+    title.textContent=product.name;
+    description.textContent=getProductDescription(product);
+    meta.replaceChildren(makeProductPrice(product));
+    collection.textContent=categoryNames[product.category] || 'Мерч проекта';
+    if (product.items && product.items.length) {
+      itemsBox.hidden=false; itemsBox.replaceChildren();
+      const heading=document.createElement('h3'); heading.textContent='Что входит в подборку';
+      const list=document.createElement('ul'); list.className='product-modal-items-list';
+      product.items.forEach(item=>{const li=document.createElement('li');li.textContent=item;list.append(li);});
+      itemsBox.append(heading,list);
+    } else { itemsBox.hidden=true; itemsBox.replaceChildren(); }
+    if (product.name==='Клипбокс') { action.href='wheel.html'; action.textContent='Открыть Клипбокс'; }
+    else { action.href='https://vk.ru/app7012806_-197208593'; action.innerHTML='Перейти в Магазинчик <span aria-hidden="true">↗</span>'; }
+    productDialog.showModal();
+  }
 
   function renderProducts() {
     const term = search.value.trim().toLocaleLowerCase('ru');
@@ -427,32 +519,25 @@
 
     list.forEach(product => {
       const card = document.createElement('article');
-
       card.className = 'product-card';
-
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.setAttribute('aria-label', `Подробнее о товаре: ${product.name}`);
       card.append(makeProductVisual(product));
 
       const title = document.createElement('h3');
       title.textContent = product.name;
+      card.append(title);
 
-      const description = document.createElement('p');
-      description.className = 'product-description';
-      if (product.items && product.items.length) {
-        description.textContent = `Подборка из ${product.items.length} предметов коллекции.`;
-      } else if (product.displayPrice) {
-        description.textContent = 'Получение предусмотрено за участие в активностях проекта.';
-      } else {
-        description.textContent = 'Предмет каталога. Стоимость указана в ТокКоинах.';
-      }
-
-      card.append(title, description, makeProductPrice(product));
-
-      const details = makeProductDetails(product);
-
-      if (details) {
-        card.append(details);
-      }
-
+      const openDetails = () => openProductModal(product);
+      card.addEventListener('click', openDetails);
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openDetails();
+        }
+      });
       fragment.append(card);
     });
 
