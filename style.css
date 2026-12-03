@@ -1800,3 +1800,103 @@ body.modal-open { overflow:hidden; }
   .product-modal-layout { grid-template-columns:1fr; gap:17px; }
   .product-modal-image { width:min(100%,320px); margin:0 auto; }
 }
+
+
+/* =========================================================
+   ЕДИНЫЙ ВИЗУАЛЬНЫЙ СТИЛЬ ВСЕХ СТРАНИЦ
+   Общий фон и единый цвет карточек
+   ========================================================= */
+:root {
+  --bg: #10091d;
+  --page-bg: #10091d;
+  --panel: #21152f;
+  --panel2: #21152f;
+  --card-bg: #21152f;
+  --card-border: rgba(205,151,255,.22);
+}
+
+html,
+body {
+  background: var(--page-bg) !important;
+}
+
+body,
+main,
+main > section,
+.section,
+.section-alt,
+.shop-page,
+.wheel-page,
+.home-redesign,
+.home-redesign .hero,
+.hero {
+  background-color: var(--page-bg) !important;
+}
+
+/* Убираем отличающиеся фоны секций и отдельных страниц */
+.section-alt,
+.shop-page {
+  background-image: none !important;
+}
+.home-redesign .hero {
+  background-image: none !important;
+}
+.home-redesign .hero::after {
+  opacity: .08 !important;
+}
+.site-footer,
+.footer {
+  background: var(--page-bg) !important;
+}
+
+/* Один и тот же оттенок для карточек, панелей и раскрывающихся блоков */
+.glass-card,
+.earn-card,
+.home-quick-card,
+.home-steps article,
+.home-bottom .info-panel,
+.product-card,
+.product-tile,
+.product-modal-dialog,
+.archive-month,
+.clip-entry,
+.winner-columns details,
+.faq-item,
+.step-card,
+.archive-panel,
+.archive-year,
+.archive-month,
+.archive-date,
+.archive-game,
+.winner-stat,
+.winner-search-card,
+.personal-stat,
+.games-top3,
+.all-contests,
+.contest-card,
+.contest-empty-card,
+.info-panel,
+.wheel-notice,
+.product-modal-fact {
+  background: var(--card-bg) !important;
+  background-image: none !important;
+  border-color: var(--card-border);
+}
+
+/* Вложенные элементы не должны создавать случайные цветовые пятна */
+.clip-entry,
+.winner-columns details,
+.archive-year,
+.archive-month,
+.archive-date,
+.archive-game,
+.product-modal-fact {
+  background-color: var(--card-bg) !important;
+}
+
+/* Поля ввода и управляющие элементы остаются в той же гамме */
+.search-wrap,
+.sort-wrap,
+.winner-search-field input {
+  background: var(--card-bg) !important;
+}
