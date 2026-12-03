@@ -317,8 +317,7 @@
       : 'Условия получения уточняются'));
     const facts = [
       ['Способ получения', method],
-      ['Имидж', product.imageValue ?? 'Не указано'],
-      ['Комфорт', product.comfortValue ?? 'Не указано']
+      ['Комфорт / Имидж', product.comfortValue ?? 'Не указано']
     ];
     facts.forEach(([label, value]) => {
       const fact = document.createElement('div');
