@@ -85,21 +85,21 @@
     {
       name: 'Картина «GLAM»',
       price: 613,
-      image: 'images/Kartina3-converted-compressed.webp',
+      image: null,
       category: 'furniture',
       isNew: true
     },
     {
       name: 'Кресло «Каблук Любы»',
       price: 483,
-      image: 'images/IMG_9323.webp',
+     image: null,
       category: 'furniture',
       isNew: true
     },
     {
       name: 'Тапочки «BWA»',
       price: 585,
-      image: 'images/IMG_9324.webp',
+      image: null,
       category: 'clothes',
       isNew: true
     },
@@ -161,7 +161,7 @@
     {
       name: 'Фотодоска «Клипток»',
       price: 250,
-      image: 'images/IMG_9311.webp',
+      image: null,
       category: 'kliptok'
     },
     {
@@ -172,12 +172,12 @@
     },
 
     // ===== КОЛЛЕКЦИЯ «STAR SHINE» =====
-    { name: 'Кеды «Star Shine»', price: 250, image: 'images/IMG_9322.webp', category: 'star-shine' },
-    { name: 'Очки «Star Shine»', price: 200, image: 'images/IMG_9315.webp', category: 'star-shine' },
-    { name: 'Лонгслив «Star Shine»', price: 550, image: 'images/IMG_9317.webp', category: 'star-shine' },
-    { name: 'Шапка бини «Star Shine»', price: 250, image: 'images/IMG_9319.webp', category: 'star-shine' },
-    { name: 'Серьга «Star Shine»', price: 150, image: 'images/IMG_9318.webp', category: 'star-shine' },
-    { name: 'Штаны «Star Shine»', price: 300, image: 'images/IMG_9316.webp', category: 'star-shine' },
+    { name: 'Кеды «Star Shine»', price: 250, image: null, category: 'star-shine' },
+    { name: 'Очки «Star Shine»', price: 200, image: null, category: 'star-shine' },
+    { name: 'Лонгслив «Star Shine»', price: 550, image: null, category: 'star-shine' },
+    { name: 'Шапка бини «Star Shine»', price: 250, image: null, category: 'star-shine' },
+    { name: 'Серьга «Star Shine»', price: 150, image: null, category: 'star-shine' },
+    { name: 'Штаны «Star Shine»', price: 300, image: null, category: 'star-shine' },
 
     // ===== КОЛЛЕКЦИЯ «LUVANDI» =====
     {
@@ -217,13 +217,13 @@
     { name: 'Сумка «Loser Core»', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
 
     // ===== КОЛЛЕКЦИЯ «АКСЕЛЬ» =====
-    { name: 'Наушники «Аксель»', price: 444, image: 'images/IMG_9314.webp', category: 'axel' },
+    { name: 'Наушники «Аксель»', price: 444, image: null, category: 'axel' },
     { name: 'Худи «Аксель»', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
-    { name: 'Шапка «Аксель»', price: 333, image: 'images/IMG_9313.webp', category: 'axel' },
-    { name: 'Светлая накидка «Аксель»', price: 449, image: 'images/IMG_9321.webp', category: 'axel' },
+    { name: 'Шапка «Аксель»', price: 333, image: null, category: 'axel' },
+    { name: 'Светлая накидка «Аксель»', price: 449, image: null, category: 'axel' },
     { name: 'Баллун «Аксель»', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
     { name: 'Декор «Аксель»', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
-    { name: 'Тёмная накидка «Аксель»', price: 449, image: 'images/IMG_9320.webp', category: 'axel' },
+    { name: 'Тёмная накидка «Аксель»', price: 449, image: null, category: 'axel' },
 
     // ===== ЭЛЕМЕНТЫ МЕБЕЛИ =====
     { name: 'Авапака Мартин', displayPrice: 'Участие в активностях проекта', image: null, category: 'furniture' },
