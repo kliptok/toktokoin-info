@@ -92,7 +92,7 @@ isNew: true,
     },
     {
       name: 'Кресло «Каблук Любы»',
-      description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.',
+      description: '- Здравствуйте, Матильда Антоновна! Я Любина мама. У Любы туфелька потерялась.',
       price: 483,
      image: null,
       category: 'furniture',
@@ -100,7 +100,7 @@ isNew: true,
     },
     {
       name: 'Тапочки «BWA»',
-      description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.',
+      description: 'Один белый, другой черный, два веселых тапка.',
       price: 585,
       image: null,
       category: 'clothes',
@@ -108,7 +108,7 @@ isNew: true,
     },
     {
       name: 'Эффект «Alter Axel»',
-      description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.',
+      description: 'Описание.',
       displayPrice: 'Участие в активностях проекта',
       image: null,
       category: 'clothes',
@@ -116,17 +116,17 @@ isNew: true,
     },
 
     // ===== КОЛЛЕКЦИЯ «NO PARTIES» =====
-    { name: 'Шуба «No parties»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
-    { name: 'Очки «No parties»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
-    { name: 'Шапка «No parties»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
-    { name: 'Штаны «No parties»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
-    { name: 'Блузка «No parties»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
-    { name: 'Ботинки «No parties»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
+    { name: 'Шуба «No parties»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
+    { name: 'Очки «No parties»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
+    { name: 'Шапка «No parties»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
+    { name: 'Штаны «No parties»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
+    { name: 'Блузка «No parties»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
+    { name: 'Ботинки «No parties»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'no-parties' },
 
     // ===== КОЛЛЕКЦИЯ «КЛИПТОК» =====
     {
       name: 'Интерьер «Эй, Клипток!»',
-      description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.',
+      description: 'Описание.',
       displayPrice: 'Участие в активностях проекта',
       image: null,
       category: 'kliptok',
@@ -165,31 +165,31 @@ isNew: true,
     },
     {
       name: 'Фотодоска «Клипток»',
-      description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.',
+      description: 'Если ты истинный фанат нашего проекта — скорее покупай эту фотодоску с милыми фотокарточками! Уютная атмосфера дома может быть только вместе с КлипТоком 💜',
       price: 250,
       image: null,
       category: 'kliptok'
     },
     {
       name: 'Вывеска «Клипток»',
-      description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.',
+      description: 'Описание.',
       displayPrice: 'Участие в активностях проекта',
       image: null,
       category: 'kliptok'
     },
 
     // ===== КОЛЛЕКЦИЯ «STAR SHINE» =====
-    { name: 'Кеды «Star Shine»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 250, image: null, category: 'star-shine' },
-    { name: 'Очки «Star Shine»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 200, image: null, category: 'star-shine' },
-    { name: 'Лонгслив «Star Shine»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 550, image: null, category: 'star-shine' },
-    { name: 'Шапка бини «Star Shine»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 250, image: null, category: 'star-shine' },
-    { name: 'Серьга «Star Shine»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 150, image: null, category: 'star-shine' },
-    { name: 'Штаны «Star Shine»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 300, image: null, category: 'star-shine' },
+    { name: 'Кеды «Star Shine»', description: 'Да есть твой размер, не переживай. Конечно оригинал, зря что ли везли? Отличные качественные кеды, любого лукмейкера за пояс заткнёшь.', price: 250, image: null, category: 'star-shine' },
+    { name: 'Очки «Star Shine»', description: 'Какой фабрик, какой дитейлз! Стильные очки для стилёвых аватаров!', price: 200, image: null, category: 'star-shine' },
+    { name: 'Лонгслив «Star Shine»', description: 'Стильный яркий лонгслив точно станет твоим любимым. Обещаем. Точно тебе говорим.', price: 550, image: null, category: 'star-shine' },
+    { name: 'Шапка бини «Star Shine»', description: 'У меня в такой брат ходит, он кстати подписоты собрал аж на 250 человек. Шапка хайповая, такой еще в игре не было.', price: 250, image: null, category: 'star-shine' },
+    { name: 'Серьга «Star Shine»', description: 'Данное украшение подойдет к любому образу из твоего гардероба. Но ты всё равно старайся хоть как-то сочетать.', price: 150, image: null, category: 'star-shine' },
+    { name: 'Штаны «Star Shine»', description: 'Конечно для любого образа подойдет, ты чего. А звёздочки какие яркие! Такие штаны ещё на картонке меряли, за шторкой, а тут в вип магазине. Бери, не думай.', price: 300, image: null, category: 'star-shine' },
 
     // ===== КОЛЛЕКЦИЯ «LUVANDI» =====
     {
       name: 'Интерьер «Luvandi»',
-      description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.',
+      description: 'Описание.',
       displayPrice: 'Участие в активностях проекта',
       image: null,
       category: 'luvandi',
@@ -214,43 +214,43 @@ isNew: true,
         'Ёлка «Luvandi»'
       ]
     },
-    { name: 'Шапка «Luvandi»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'luvandi' },
-    { name: 'Бенгальский огонь «Luvandi»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'luvandi' },
+    { name: 'Шапка «Luvandi»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'luvandi' },
+    { name: 'Бенгальский огонь «Luvandi»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'luvandi' },
 
     // ===== КОЛЛЕКЦИЯ «LOSER CORE» =====
-    { name: 'Свитер «Loser Core»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
-    { name: 'Юбка «Loser Core»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
-    { name: 'Чулки «Loser Core»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
-    { name: 'Обувь «Loser Core»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
-    { name: 'Сумка «Loser Core»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
+    { name: 'Свитер «Loser Core»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
+    { name: 'Юбка «Loser Core»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
+    { name: 'Чулки «Loser Core»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
+    { name: 'Обувь «Loser Core»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
+    { name: 'Сумка «Loser Core»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'loser-core' },
 
     // ===== КОЛЛЕКЦИЯ «АКСЕЛЬ» =====
-    { name: 'Наушники «Аксель»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 444, image: null, category: 'axel' },
-    { name: 'Худи «Аксель»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
-    { name: 'Шапка «Аксель»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 333, image: null, category: 'axel' },
-    { name: 'Светлая накидка «Аксель»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 449, image: null, category: 'axel' },
-    { name: 'Баллун «Аксель»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
-    { name: 'Декор «Аксель»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
-    { name: 'Тёмная накидка «Аксель»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 449, image: null, category: 'axel' },
+    { name: 'Наушники «Аксель»', description: 'В этих наушничках можно послушать клёвую музычку, а также они просто классные!', price: 444, image: null, category: 'axel' },
+    { name: 'Худи «Аксель»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
+    { name: 'Шапка «Аксель»', description: 'Шапочка с наимилейшим Акселем обязательно согреет тебя в холодный день!', price: 333, image: null, category: 'axel' },
+    { name: 'Светлая накидка «Аксель»', description: 'Тёмная... или Светлая... Выбирай, на чьей стороне ты, путник', price: 449, image: null, category: 'axel' },
+    { name: 'Баллун «Аксель»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
+    { name: 'Декор «Аксель»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'axel' },
+    { name: 'Тёмная накидка «Аксель»', description: 'Тёмная... или Светлая... Выбирай, на чьей стороне ты, путник', price: 449, image: null, category: 'axel' },
 
     // ===== ЭЛЕМЕНТЫ МЕБЕЛИ =====
-    { name: 'Авапака Мартин', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'furniture' },
-    { name: 'Кольцевая лампа', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'furniture' },
+    { name: 'Авапака Мартин', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'furniture' },
+    { name: 'Кольцевая лампа', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'furniture' },
 
     // ===== ЭЛЕМЕНТЫ ОДЕЖДЫ =====
-    { name: 'Майка «Bunt House»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
-    { name: 'Майка «TikTok»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
-    { name: 'Лонгслив «Крысиная любовь»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 450, image: 'images/IMG_9310.webp', category: 'clothes' },
-    { name: 'Костюм динозавра «Тренди»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
-    { name: 'Сумка доставщика «Onion»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', price: 435, image: 'images/IMG_9312.webp', category: 'clothes' },
-    { name: 'Кот «Антон»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
-    { name: 'Пикми-палка «Гламур»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
+    { name: 'Майка «Bunt House»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
+    { name: 'Майка «TikTok»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
+    { name: 'Лонгслив «Крысиная любовь»', description: 'Если ты наденешь этот лонгслив вместе со своей второй половинкой, то получится сердечко! 💜', price: 450, image: 'images/IMG_9310.webp', category: 'clothes' },
+    { name: 'Костюм динозавра «Тренди»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
+    { name: 'Сумка доставщика «Onion»', description: 'Сумка доставщика. На ней нарисован лук. Вы доставляете луковый суп. Ха-ха, какой чудесный у нас юмор.', price: 435, image: 'images/IMG_9312.webp', category: 'clothes' },
+    { name: 'Кот «Антон»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
+    { name: 'Пикми-палка «Гламур»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'clothes' },
 
     // ===== ПРОЧЕЕ =====
-    { name: 'Танец «swaga»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'unique' },
-    { name: 'Граффити «Ну мы?»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'unique' },
-    { name: 'Граффити «Покрысим?»', description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', displayPrice: 'Участие в активностях проекта', image: null, category: 'unique' },
-    { name: 'Клипбокс', price: 599, description: 'Стильная картина GLAM, которая станет ярким дополнением интерьера твоего аватара.', image: 'images/IMG_9309.webp', category: 'unique' }
+    { name: 'Танец «swaga»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'unique' },
+    { name: 'Граффити «Ну мы?»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'unique' },
+    { name: 'Граффити «Покрысим?»', description: 'Описание.', displayPrice: 'Участие в активностях проекта', image: null, category: 'unique' },
+    { name: 'Клипбокс', price: 599, description: 'Ни у кого такого нет, а у нас есть. Там и шуба леопардовая есть. И даже шапка. Ну, это если повезет.', image: 'images/IMG_9309.webp', category: 'unique' }
   ];
 
   // ===== ПРИНУДИТЕЛЬНО ОСТАВЛЯЕМ ТОЛЬКО 4 НОВИНКИ =====
